@@ -1,0 +1,16 @@
+{
+  "name": "@micomar/circuits",
+  "private": true,
+  "type": "module",
+  "description": "Circuito InCell (Circom + Groth16) de Micomar: el punto comprometido está dentro de la celda publicada.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prove": "node scripts/prove.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  }
+}

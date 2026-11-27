@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T16:30:00-03:00",
+  "title": "Design System: Micomar",
+  "extensions": {
+    "colorMeta": {
+      "sun": { "role": "primary", "displayName": "Trail Sun", "canonical": "oklch(90.0% 0.187 103.2)", "tonalRamp": ["oklch(15% 0.040 103)", "oklch(27% 0.102 103)", "oklch(39% 0.118 103)", "oklch(51% 0.135 103)", "oklch(63% 0.151 103)", "oklch(75% 0.167 103)", "oklch(86% 0.182 103)", "oklch(95% 0.040 103)"] },
+      "coral": { "role": "secondary", "displayName": "Private Coral", "canonical": "oklch(71.6% 0.178 29.8)", "tonalRamp": ["oklch(15% 0.040 30)", "oklch(27% 0.106 30)", "oklch(39% 0.126 30)", "oklch(51% 0.145 30)", "oklch(63% 0.164 30)", "oklch(75% 0.173 30)", "oklch(86% 0.155 30)", "oklch(95% 0.040 30)"] },
+      "land": { "role": "tertiary", "displayName": "Forest Land", "canonical": "oklch(79.9% 0.164 134.8)", "tonalRamp": ["oklch(15% 0.040 135)", "oklch(27% 0.093 135)", "oklch(39% 0.109 135)", "oklch(51% 0.125 135)", "oklch(63% 0.141 135)", "oklch(75% 0.157 135)", "oklch(86% 0.155 135)", "oklch(95% 0.040 135)"] },
+      "pond": { "role": "tertiary", "displayName": "Lagoon Pond", "canonical": "oklch(69.7% 0.123 242.0)", "tonalRamp": ["oklch(15% 0.040 242)", "oklch(27% 0.074 242)", "oklch(39% 0.088 242)", "oklch(51% 0.101 242)", "oklch(63% 0.115 242)", "oklch(75% 0.117 242)", "oklch(86% 0.104 242)", "oklch(95% 0.040 242)"] },
+      "water": { "role": "neutral", "displayName": "Map Cream", "canonical": "oklch(95.8% 0.018 92.7)", "tonalRamp": ["oklch(15% 0.008 93)", "oklch(27% 0.009 93)", "oklch(39% 0.011 93)", "oklch(51% 0.012 93)", "oklch(63% 0.014 93)", "oklch(75% 0.015 93)", "oklch(86% 0.017 93)", "oklch(95% 0.018 93)"] },
+      "ink": { "role": "neutral", "displayName": "Field Ink", "canonical": "oklch(29.8% 0.008 128.7)", "tonalRamp": ["oklch(15% 0.007 129)", "oklch(27% 0.007 129)", "oklch(39% 0.007 129)", "oklch(51% 0.006 129)", "oklch(63% 0.005 129)", "oklch(75% 0.004 129)", "oklch(86% 0.004 129)", "oklch(95% 0.003 129)"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "oklch(41.5% 0.014 123.8)", "tonalRamp": ["oklch(15% 0.010 124)", "oklch(27% 0.011 124)", "oklch(39% 0.013 124)", "oklch(51% 0.012 124)", "oklch(63% 0.010 124)", "oklch(75% 0.009 124)", "oklch(86% 0.007 124)", "oklch(95% 0.006 124)"] },
+      "rule": { "role": "neutral", "displayName": "Survey Rule", "canonical": "oklch(86.3% 0.026 92.4)", "tonalRamp": ["oklch(15% 0.012 92)", "oklch(27% 0.015 92)", "oklch(39% 0.017 92)", "oklch(51% 0.019 92)", "oklch(63% 0.022 92)", "oklch(75% 0.024 92)", "oklch(86% 0.026 92)", "oklch(95% 0.025 92)"] },
+      "danger": { "role": "neutral", "displayName": "Erase Red", "canonical": "oklch(50.1% 0.178 28.7)", "tonalRamp": ["oklch(15% 0.040 29)", "oklch(27% 0.125 29)", "oklch(39% 0.153 29)", "oklch(51% 0.176 29)", "oklch(63% 0.149 29)", "oklch(75% 0.121 29)", "oklch(86% 0.095 29)", "oklch(95% 0.040 29)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Species name and screen-hero statements; screens scale it to 52-56px with 50-54px lines, tracking stays -0.04em." },
+      "headline": { "displayName": "Headline", "purpose": "Top-level app bar titles, zone and decoded coordinates." },
+      "title": { "displayName": "Title", "purpose": "Section heads and bottom-sheet titles." },
+      "body": { "displayName": "Body", "purpose": "Explanations and request messages." },
+      "body-s": { "displayName": "Body S", "purpose": "Supporting text and captions under controls." },
+      "label": { "displayName": "Label", "purpose": "Capsule text, chips, list-row primary lines, tabs." },
+      "label-s": { "displayName": "Label S", "purpose": "Navigation labels, tags, count capsules, badge names." },
+      "data": { "displayName": "Data", "purpose": "Account addresses and keys only." }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      { "name": "android-phone", "value": "412px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cápsula Acción",
+      "kind": "button",
+      "refersTo": "capsule-action",
+      "description": "Primary forward action: sun capsule with an ink knob carrying a sun arrow.",
+      "html": "<button class=\"ds-capsule ds-capsule-action\"><span>Continuar</span><span class=\"ds-knob\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ".ds-capsule { display: flex; align-items: center; justify-content: space-between; width: 364px; height: 56px; padding: 0 8px 0 24px; border-radius: 28px; border: 2px solid transparent; font: 500 14px/20px Roboto, sans-serif; color: #2C2E2A; cursor: pointer; } .ds-knob { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2C2E2A; } .ds-capsule-action { background: #F5E211; } .ds-capsule-action .ds-knob { color: #F5E211; } .ds-capsule:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 3px; } .ds-capsule:active .ds-knob { transform: translateX(2px); }"
+    },
+    {
+      "name": "Cápsula Privado",
+      "kind": "button",
+      "refersTo": "capsule-private",
+      "description": "Only the action that releases the exact point: coral fill, ink text.",
+      "html": "<button class=\"ds-capsule ds-capsule-private\"><span>Compartir solo con ella</span><span class=\"ds-knob\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ".ds-capsule { display: flex; align-items: center; justify-content: space-between; width: 364px; height: 56px; padding: 0 8px 0 24px; border-radius: 28px; border: 2px solid transparent; font: 500 14px/20px Roboto, sans-serif; color: #2C2E2A; cursor: pointer; } .ds-knob { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2C2E2A; } .ds-capsule-private { background: #FF705D; } .ds-capsule-private .ds-knob { color: #FF705D; } .ds-capsule:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 3px; }"
+    },
+    {
+      "name": "Cápsula Contorno",
+      "kind": "button",
+      "refersTo": "capsule-outline",
+      "description": "Secondary or declining action: cream with a 2px ink stroke.",
+      "html": "<button class=\"ds-capsule ds-capsule-outline\"><span>Rechazar</span><span class=\"ds-knob\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ".ds-capsule { display: flex; align-items: center; justify-content: space-between; width: 364px; height: 56px; padding: 0 8px 0 24px; border-radius: 28px; font: 500 14px/20px Roboto, sans-serif; color: #2C2E2A; cursor: pointer; } .ds-knob { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #2C2E2A; } .ds-capsule-outline { background: #F5F1E4; border: 2px solid #2C2E2A; } .ds-capsule-outline .ds-knob { color: #F5F1E4; } .ds-capsule:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 3px; }"
+    },
+    {
+      "name": "FAB Registrar",
+      "kind": "button",
+      "refersTo": "fab-register",
+      "description": "Extended FAB on the map: sun, 2px ink stroke, 16px radius.",
+      "html": "<button class=\"ds-fab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg><span>Registrar</span></button>",
+      "css": ".ds-fab { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px 0 16px; background: #F5E211; color: #2C2E2A; border: 2px solid #2C2E2A; border-radius: 16px; font: 500 16px/24px Roboto, sans-serif; cursor: pointer; } .ds-fab:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Material 3 filter chip, 8px corners, 1px ink stroke; selected is ink with cream text and a check.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-selected\" aria-pressed=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5 9-10\"/></svg>Todas</button><button class=\"ds-chip\" aria-pressed=\"false\">Digüeñe</button><button class=\"ds-chip\" aria-pressed=\"false\">Morchella</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: #F5F1E4; color: #2C2E2A; border: 1px solid #2C2E2A; border-radius: 8px; font: 500 14px/20px Roboto, sans-serif; cursor: pointer; } .ds-chip-selected { background: #2C2E2A; color: #F5F1E4; } .ds-chip:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Material outlined field: 2px ink stroke, 4px radius, floating label.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Motivo</span><input class=\"ds-field-input\" value=\"\" placeholder=\"Para qué necesitas el punto\"></label>",
+      "css": ".ds-field { position: relative; display: block; width: 364px; } .ds-field-label { position: absolute; top: -9px; left: 12px; padding: 0 4px; background: #F5F1E4; color: #2C2E2A; font: 500 12px/16px Roboto, sans-serif; } .ds-field-input { width: 100%; height: 56px; padding: 0 16px; background: #F5F1E4; color: #2C2E2A; border: 2px solid #2C2E2A; border-radius: 4px; font: 400 16px/24px Roboto, sans-serif; } .ds-field-input::placeholder { color: #4A4D45; } .ds-field-input:focus-visible { outline: 3px solid #2C2E2A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Barra de navegación",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Material 3 navigation bar, three destinations, 2px ink top stroke, ink active indicator with cream icon.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-active\" href=\"#\"><span class=\"ds-nav-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14\"/></svg></span>Mapa</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-nav-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 13a8 8 0 0 1 16 0z M12 13v6\"/></svg></span>Mis hallazgos</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-nav-ind\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/></svg></span>Validar</a></nav>",
+      "css": ".ds-nav { display: flex; width: 412px; height: 80px; background: #F5F1E4; border-top: 2px solid #2C2E2A; } .ds-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #2C2E2A; text-decoration: none; font: 500 12px/16px Roboto, sans-serif; } .ds-nav-ind { display: grid; place-items: center; width: 64px; height: 32px; border-radius: 16px; } .ds-nav-active .ds-nav-ind { background: #2C2E2A; color: #F5F1E4; } .ds-nav-item:focus-visible .ds-nav-ind { outline: 3px solid #2C2E2A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Zone Window",
+      "kind": "custom",
+      "refersTo": "zone-window",
+      "description": "Signature: exact cream square with a 3px ink stroke cut into full-bleed land, sun label hanging off the corner, coral point only on the finder's or recipient's phone.",
+      "html": "<div class=\"ds-land\"><div class=\"ds-zone\"><span class=\"ds-zone-tag\">Zona publicada</span><span class=\"ds-point\"></span></div></div>",
+      "css": ".ds-land { position: relative; width: 412px; height: 180px; background: #8ED462; clip-path: polygon(0 8%, 12% 2%, 26% 9%, 41% 0, 58% 7%, 74% 1%, 88% 8%, 100% 3%, 100% 92%, 86% 100%, 70% 93%, 55% 100%, 38% 92%, 22% 99%, 9% 91%, 0 97%); } .ds-zone { position: absolute; left: 32px; top: 28px; width: 116px; height: 116px; background: #F5F1E4; border: 3px solid #2C2E2A; border-radius: 0; } .ds-zone-tag { position: absolute; top: -14px; right: -60px; padding: 2px 10px; background: #F5E211; color: #2C2E2A; border: 1.5px solid #2C2E2A; border-radius: 999px; font: 500 12px/16px Roboto, sans-serif; white-space: nowrap; } .ds-point { position: absolute; left: 56px; top: 28px; width: 16px; height: 16px; border-radius: 50%; background: #FF705D; border: 2px solid #2C2E2A; box-shadow: 0 0 0 10px rgba(255,112,93,0.32); }"
+    },
+    {
+      "name": "Species Badge",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Ink line pictogram on an irregular blob; earned is land with solid ink stroke, locked is cream with a dashed stroke at 45% opacity.",
+      "html": "<div class=\"ds-badges\"><figure class=\"ds-badge\"><svg width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><path d=\"M40 4c18 0 34 10 35 30s-10 40-32 42S6 66 5 44 20 4 40 4z\" fill=\"#8ED462\" stroke=\"#2C2E2A\" stroke-width=\"2\"/><path d=\"M24 40a16 12 0 0 1 32 0z M40 40v16\" fill=\"none\" stroke=\"#2C2E2A\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><figcaption>Digüeñe</figcaption></figure><figure class=\"ds-badge\"><svg width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><path d=\"M40 4c18 0 34 10 35 30s-10 40-32 42S6 66 5 44 20 4 40 4z\" fill=\"#F5F1E4\" stroke=\"#2C2E2A\" stroke-opacity=\"0.45\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M24 40a16 12 0 0 1 32 0z M40 40v16\" fill=\"none\" stroke=\"#2C2E2A\" stroke-opacity=\"0.45\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><figcaption>Loyo</figcaption></figure></div>",
+      "css": ".ds-badges { display: flex; gap: 40px; } .ds-badge { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; } .ds-badge figcaption { color: #2C2E2A; font: 500 12px/16px Roboto, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Park Guide Map That Never Marks the Spot",
+    "overview": "Micomar reads like the printed guide map of a national park: flat color, no texture, no satellite imagery, no pins. Forest is a full-bleed band of land green with a hand-cut, many-lobed coastline; the cream ground is water and paper at once; everything is drawn and lettered in one warm near-black ink. Against that ground the published zone is always an exact square window cut into the forest, because the zero-knowledge proof speaks of a square. The exact point exists only as a coral dot, and only on the finder's phone or on the phone of the person the finder chose.\n\nThe system is built for outdoor daylight on Android: light only, high contrast, 48dp targets, Material 3 structure (top app bar, navigation bar, tabs, outlined fields, snackbar) dressed in the map's palette and ink strokes. Density is calm: one decision per screen, controls stacked at the bottom of the thumb's reach, display type that names the species or the screen in large tight grotesk.\n\nThe world rejects the category default named in its thesis: dark mode with a neon accent, rows of identical cards, and a satellite map with pins.",
+    "keyCharacteristics": [
+      "Flat land, water and ink; no textures, gradients or shadows doing structural work.",
+      "The zone is an exact square with a 3px ink stroke; terrain is always an irregular blob; the two never swap.",
+      "Color has a single job per hue: sun acts, coral is private, pond names water.",
+      "Every control is either a Material 3 component with ink strokes or the Cápsula with its ink knob.",
+      "Photo slots are reserved ink windows for the author's real photos, never stock or third-party images."
+    ],
+    "rules": [
+      { "name": "The One Job Per Hue Rule", "body": "Sun means act, coral means private, pond means water. A hue never borrows another's job; if a new element needs emphasis and is not an action, it uses ink.", "section": "colors" },
+      { "name": "The Coral Stays Home Rule", "body": "Coral appears only where the exact point legitimately exists: the finder's own phone or the approved recipient's. Public and validator views never show coral.", "section": "colors" },
+      { "name": "The Ink Means Settled Rule", "body": "Selected, verified and successful states are ink with cream text, never green. Land is terrain, not a success color.", "section": "colors" },
+      { "name": "The Italic Is Latin Rule", "body": "Scientific names are set in Roboto Italic (e.g. *Cyttaria espinosae*) under the common name; italic is used for nothing else.", "section": "typography" },
+      { "name": "The Mono Is Keys Rule", "body": "Roboto Mono appears only for account addresses and keys. Coordinates are set in the grotesk, not mono.", "section": "typography" },
+      { "name": "The Stroke Not Shadow Rule", "body": "When a surface needs to separate from the map, give it an ink stroke (2px for containers and controls, 3px for the zone square, 1.5px for count capsules), not a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do draw every published zone as an exact square with square corners and a 3px ink stroke, cut into land.",
+      "Do keep coral to the exact point and the single private-release Cápsula, always under ink text.",
+      "Do mark selection with ink fill plus a check, and pair the zone square and the coral dot in a legend, so nothing depends on color alone.",
+      "Do keep every target at least 48dp and list rows at least 56dp.",
+      "Do separate surfaces with ink strokes (2px controls and containers, 3px zone square).",
+      "Do use the Cápsula with its ink knob for primary and secondary decisions, stacked low in the screen.",
+      "Do mark example data (counts, N.º, accounts, reasons, dates, catalog) in page annotations and keep photo slots as reserved ink windows until the author's photos arrive."
+    ],
+    "donts": [
+      "Don't put the zone square inside a rounded card or any soft container shell.",
+      "Don't draw a zone as a blob or terrain as a square; exact geometry is public, irregular geometry is nature.",
+      "Don't use coral for text, for errors, or on any public or validator view.",
+      "Don't make filter chips full pills; they are 8px-cornered Material chips.",
+      "Don't add a dark theme or night palette; the app is light only for outdoor daylight.",
+      "Don't use drop shadows, textures or gradients for depth.",
+      "Don't use satellite imagery, pins, or third-party and stock photos.",
+      "Don't use land green as a success color; settled states are ink."
+    ]
+  }
+}

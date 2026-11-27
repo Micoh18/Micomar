@@ -1,0 +1,69 @@
+# ── Secretos: NUNCA al repo ─────────────────────────────
+.env
+.env.*
+!.env.example
+keys/
+*.keypair.json
+id.json
+**/deploy/*-keypair.json
+*.pem
+
+# ── Node / Expo / React Native ─────────────────────────
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+app/android/
+app/ios/
+*.apk
+*.aab
+*.ipa
+.vercel/
+
+# ── Rust / Anchor ──────────────────────────────────────
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# ── Circom / snarkjs ───────────────────────────────────
+circuits/build/
+*.ptau
+!circuits/ptau/README.md
+*.r1cs
+*.sym
+*.wtns
+# El .zkey y el .wasm finales se copian a app/assets/zk/ y SÍ se versionan (los necesita la app).
+
+# ── Herramientas locales ───────────────────────────────
+.impeccable/live/
+.impeccable/build/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/refs/
+.impeccable/questions/
+.impeccable/config.local.json
+.claude/settings.local.json
+__pycache__/
+*.pyc
+
+# ── Sistema ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# binarios descargados
+tools/bin/
+
+# skills de terceros (se instalan localmente, ver docs)
+.claude/skills/

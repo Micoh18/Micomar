@@ -1,0 +1,11 @@
+[package]
+name = "vkgen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Genera programs/micomar/src/verifying_key.rs desde zk/verification_key.json con el generador oficial de groth16-solana."
+
+[workspace]
+
+[dependencies]
+groth16-solana = { version = "=0.3.1", features = ["circom-vk"] }
