@@ -74,3 +74,6 @@ docs/hackathon-context.md
 micelio-idea.md
 micelio-arquitectura.md
 .impeccable/surfaces/
+
+# datos geográficos descargados (ver tools/geo/build.mjs)
+tools/geo/src/

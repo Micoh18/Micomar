@@ -1,6 +1,6 @@
 // B1 Mapa por zonas + B2 Zona expandida.
-// Es un mapa esquemático: la cuadrícula real de 0,1° con las zonas que tienen hallazgos
-// verificados. No hay imagen satelital ni marcadores, y nunca un punto.
+// Costas y lugares reales (Natural Earth) con la cuadrícula de 0,1° encima y las zonas que
+// tienen hallazgos verificados. No hay imagen satelital ni marcadores, y nunca un punto.
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { PanResponder, Pressable, ScrollView, View } from "react-native";
@@ -12,13 +12,14 @@ import type { Finding } from "@/lib/program";
 import { SPECIES, speciesById } from "@/lib/species";
 import { useLoad } from "@/lib/useLoad";
 import { FabRegistrar } from "@/ui/Fab";
+import { GeoBase } from "@/ui/GeoBase";
 import { fecha, useLang, useT, zona } from "@/ui/i18n";
 import { Chip, Hongo, IconButton, LinkText, Row, Rule, Spinner, T, TopBar } from "@/ui/kit";
 import { C, F, S } from "@/ui/theme";
 
 // Vista inicial si aún no hay hallazgos: la Araucanía andina.
 const HOME = { row: Math.floor((-38.7 + 90) * 10), col: Math.floor((-71.7 + 180) * 10) };
-const ZOOMS = [28, 48, 76, 112];
+const ZOOMS = [3, 8, 16, 28, 48, 76, 112]; // píxeles por zona de 0,1°
 
 type Zone = { cellId: number; row: number; col: number; cellLatMin: number; cellLonMin: number; findings: Finding[] };
 
@@ -32,7 +33,7 @@ export default function Mapa() {
   const [species, setSpecies] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [zoom, setZoom] = useState(2);
+  const [zoom, setZoom] = useState(3);
   const [center, setCenter] = useState<{ row: number; col: number } | null>(null);
   const px = ZOOMS[zoom];
 
@@ -79,7 +80,9 @@ export default function Mapa() {
   const rows = size.h ? Math.ceil(size.h / px / 2) + 1 : 0;
   const col0 = Math.floor(c.col) - cols;
   const row0 = Math.floor(c.row) - rows;
-  const every = px < 40 ? 5 : px < 70 ? 2 : 1;
+  // Lejos se dibuja una línea cada 1° o cada 0,5°; cerca, cada zona.
+  const step = px >= 16 ? 1 : px >= 8 ? 5 : 10;
+  const every = px < 8 ? 50 : px < 16 ? 20 : px < 40 ? 5 : px < 70 ? 2 : 1;
   const zone = zones.find((z) => z.cellId === selected) ?? null;
 
   return (
@@ -102,14 +105,15 @@ export default function Mapa() {
           ))}
         </ScrollView>
 
-        <View style={{ flex: 1, backgroundColor: C.land, borderTopWidth: 2, borderColor: C.ink, overflow: "hidden" }} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...pan.panHandlers}>
+        <View style={{ flex: 1, backgroundColor: C.water, borderTopWidth: 2, borderColor: C.ink, overflow: "hidden" }} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...pan.panHandlers}>
           {size.w > 0 ? (
             <Svg width={size.w} height={size.h} accessibilityLabel={t("Mapa por zonas de 0,1 grados")}>
+              <GeoBase center={c} px={px} w={size.w} h={size.h} />
               <G>
-                {Array.from({ length: cols * 2 + 2 }, (_, i) => col0 + i).map((col) => (
+                {Array.from({ length: cols * 2 + 2 }, (_, i) => col0 + i).filter((col) => col % step === 0).map((col) => (
                   <Line key={`c${col}`} x1={toX(col)} y1={0} x2={toX(col)} y2={size.h} stroke={C.ink} strokeWidth={1} strokeDasharray="3 6" strokeOpacity={0.3} />
                 ))}
-                {Array.from({ length: rows * 2 + 2 }, (_, i) => row0 + i).map((row) => (
+                {Array.from({ length: rows * 2 + 2 }, (_, i) => row0 + i).filter((row) => row % step === 0).map((row) => (
                   <Line key={`r${row}`} x1={0} y1={toY(row)} x2={size.w} y2={toY(row)} stroke={C.ink} strokeWidth={1} strokeDasharray="3 6" strokeOpacity={0.3} />
                 ))}
                 {Array.from({ length: cols * 2 + 2 }, (_, i) => col0 + i)
