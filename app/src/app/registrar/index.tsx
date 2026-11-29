@@ -4,14 +4,16 @@ import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Linking, Platform, Pressable, View } from "react-native";
+import { Linking, Platform, View } from "react-native";
 import { draft, resetDraft } from "@/lib/draft";
+import { useT } from "@/ui/i18n";
 import { Capsule, LinkText, Screen, T, Tag, TopBar } from "@/ui/kit";
 import { C } from "@/ui/theme";
 
 type Gps = { state: "buscando" } | { state: "ok"; lat: number; lon: number; accuracy: number | null } | { state: "denegado" } | { state: "error" };
 
 export default function Camara() {
+  const t = useT();
   const cam = useRef<CameraView>(null);
   const [permission, requestPermission] = useCameraPermissions();
   const [gps, setGps] = useState<Gps>({ state: "buscando" });
@@ -62,13 +64,13 @@ export default function Camara() {
   const gpsLabel =
     gps.state === "ok"
       ? gps.accuracy != null
-        ? `Ubicación lista · precisión ±${Math.round(gps.accuracy)} m`
-        : "Ubicación lista"
+        ? t("Ubicación lista · precisión ±{metros} m", { metros: Math.round(gps.accuracy) })
+        : t("Ubicación lista")
       : gps.state === "buscando"
-        ? "Buscando tu ubicación…"
+        ? t("Buscando tu ubicación…")
         : gps.state === "denegado"
-          ? "Sin permiso de ubicación"
-          : "No se pudo obtener la ubicación";
+          ? t("Sin permiso de ubicación")
+          : t("No se pudo obtener la ubicación");
 
   return (
     <Screen
@@ -76,24 +78,24 @@ export default function Camara() {
       pad={false}
       footer={
         <>
-          {permission?.granted ? <Capsule label="Tomar la foto" icon="photo-camera" onPress={shoot} busy={busy} disabled={!located || !camReady} /> : null}
-          <Capsule kind={permission?.granted ? "outline" : "action"} label="Elegir una foto guardada" icon="photo-library" onPress={pick} disabled={!located} />
+          {permission?.granted ? <Capsule label={t("Tomar la foto")} icon="photo-camera" onPress={shoot} busy={busy} disabled={!located || !camReady} /> : null}
+          <Capsule kind={permission?.granted ? "outline" : "action"} label={t("Elegir una foto guardada")} icon="photo-library" onPress={pick} disabled={!located} />
         </>
       }
     >
-      <TopBar close title="Registrar hallazgo" />
+      <TopBar close title={t("Registrar hallazgo")} />
       <View style={{ flex: 1, borderTopWidth: 2, borderBottomWidth: 2, borderColor: C.ink, backgroundColor: C.ink }}>
         {permission?.granted ? (
           <CameraView ref={cam} style={{ flex: 1 }} facing="back" onCameraReady={() => setCamReady(true)} />
         ) : (
           <View style={{ flex: 1, backgroundColor: C.water, padding: 24, justifyContent: "center" }}>
-            <T v="title">La cámara no está disponible</T>
+            <T v="title">{t("La cámara no está disponible")}</T>
             <T soft style={{ marginTop: 8 }}>
               {permission && !permission.canAskAgain
-                ? "El permiso de cámara está denegado. Puedes activarlo en los ajustes o elegir una foto que ya tengas."
-                : "Puedes dar el permiso de cámara o elegir una foto que ya tengas."}
+                ? t("El permiso de cámara está denegado. Puedes activarlo en los ajustes o elegir una foto que ya tengas.")
+                : t("Puedes dar el permiso de cámara o elegir una foto que ya tengas.")}
             </T>
-            {permission?.canAskAgain ? <LinkText label="Dar permiso de cámara" onPress={requestPermission} /> : Platform.OS !== "web" ? <LinkText label="Abrir ajustes" onPress={() => Linking.openSettings()} /> : null}
+            {permission?.canAskAgain ? <LinkText label={t("Dar permiso de cámara")} onPress={requestPermission} /> : Platform.OS !== "web" ? <LinkText label={t("Abrir ajustes")} onPress={() => Linking.openSettings()} /> : null}
           </View>
         )}
         <View style={{ position: "absolute", top: 12, left: 12 }}>
@@ -104,17 +106,15 @@ export default function Camara() {
         {gps.state === "denegado" || gps.state === "error" ? (
           <>
             <T v="bodyS">
-              Sin ubicación no se puede calcular la zona ni generar la prueba. {gps.state === "denegado" ? "Activa el permiso de ubicación precisa para registrar." : "Sal a cielo abierto y vuelve a intentar."}
+              {gps.state === "denegado"
+                ? t("Sin ubicación no se puede calcular la zona ni generar la prueba. Activa el permiso de ubicación precisa para registrar.")
+                : t("Sin ubicación no se puede calcular la zona ni generar la prueba. Sal a cielo abierto y vuelve a intentar.")}
             </T>
-            <Pressable onPress={locate} accessibilityRole="button" style={{ minHeight: 48, justifyContent: "center" }}>
-              <T v="label" style={{ textDecorationLine: "underline" }}>
-                Volver a buscar la ubicación
-              </T>
-            </Pressable>
+            <LinkText label={t("Volver a buscar la ubicación")} onPress={locate} />
           </>
         ) : (
           <T v="bodyS" soft>
-            Encuadra solo el hongo. Tu ubicación se usa dentro del teléfono para calcular la zona; no se envía.
+            {t("Encuadra solo el hongo. Tu ubicación se usa dentro del teléfono para calcular la zona; no se envía.")}
           </T>
         )}
       </View>

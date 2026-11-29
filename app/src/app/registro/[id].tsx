@@ -4,17 +4,19 @@ import { Linking, View } from "react-native";
 import { shortKey } from "@/lib/account";
 import { getFinding, listAccessForFinding, listValidations } from "@/lib/chain";
 import { explorerAddress } from "@/lib/config";
-import { cellLabel } from "@/lib/geo";
 import { speciesById } from "@/lib/species";
 import { useLoad } from "@/lib/useLoad";
+import { locale, translate, useLang, useT, zona } from "@/ui/i18n";
 import { Icon, LinkText, Notice, Screen, Spinner, T, TopBar, type IconName } from "@/ui/kit";
 import { C } from "@/ui/theme";
 
 type Event = { at: number; icon: IconName; title: string; detail?: string };
 
-const cuando = (unix: number) => new Date(unix * 1000).toLocaleString("es-CL", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const cuando = (unix: number) => new Date(unix * 1000).toLocaleString(locale(), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export default function Registro() {
+  const t = useT();
+  const [lang] = useLang();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, error, loading, reload } = useLoad(async () => {
     const f = await getFinding(BigInt(id));
@@ -22,33 +24,33 @@ export default function Registro() {
     const [votes, access] = await Promise.all([listValidations(f.address), listAccessForFinding(f.address)]);
     const sp = speciesById(f.speciesId);
     const events: Event[] = [
-      { at: f.createdAt, icon: "add-location-alt", title: `${shortKey(f.finder)} registró ${sp.name.toLowerCase()}`, detail: `Zona ${cellLabel(f.cellLatMin, f.cellLonMin)}, con prueba de que el hallazgo está dentro` },
+      { at: f.createdAt, icon: "add-location-alt", title: translate("{cuenta} registró {especie}", { cuenta: shortKey(f.finder), especie: translate(sp.name).toLowerCase() }), detail: translate("Zona {zona}, con prueba de que el hallazgo está dentro", { zona: zona(f.cellLatMin, f.cellLonMin) }) },
     ];
-    for (const v of votes) events.push({ at: v.at, icon: v.approve ? "check" : "close", title: `Validador ${shortKey(v.validator)} ${v.approve ? "confirmó" : "rechazó"} la especie` });
+    for (const v of votes) events.push({ at: v.at, icon: v.approve ? "check" : "close", title: v.approve ? translate("Validador {cuenta} confirmó la especie", { cuenta: shortKey(v.validator) }) : translate("Validador {cuenta} rechazó la especie", { cuenta: shortKey(v.validator) }) });
     for (const r of access) {
-      events.push({ at: r.requestedAt, icon: "mail-outline", title: `${shortKey(r.researcher)} pidió el punto exacto`, detail: r.reason });
+      events.push({ at: r.requestedAt, icon: "mail-outline", title: translate("{cuenta} pidió el punto exacto", { cuenta: shortKey(r.researcher) }), detail: r.reason });
       if (r.status !== "pending")
         events.push({
           at: r.resolvedAt,
           icon: r.status === "approved" ? "lock-open" : "block",
-          title: r.status === "approved" ? `Se compartió el punto, cifrado, con ${shortKey(r.researcher)}` : `Se rechazó la solicitud de ${shortKey(r.researcher)}`,
+          title: r.status === "approved" ? translate("Se compartió el punto, cifrado, con {cuenta}", { cuenta: shortKey(r.researcher) }) : translate("Se rechazó la solicitud de {cuenta}", { cuenta: shortKey(r.researcher) }),
         });
     }
     events.sort((a, b) => a.at - b.at);
     return { f, events };
-  }, [id]);
+  }, [id, lang]);
 
-  if (loading && !data) return <Screen><TopBar back title="Registro público" /><Spinner /></Screen>;
-  if (error || !data) return <Screen><TopBar back title="Registro público" /><Notice title="No se pudo leer el registro" body={error ?? undefined} action="Volver a intentar" onAction={reload} /></Screen>;
+  if (loading && !data) return <Screen><TopBar back title={t("Registro público")} /><Spinner /></Screen>;
+  if (error || !data) return <Screen><TopBar back title={t("Registro público")} /><Notice title={t("No se pudo leer el registro")} body={error ? t(error) : undefined} action={t("Volver a intentar")} onAction={reload} /></Screen>;
 
   return (
     <Screen>
-      <TopBar back title="Registro público" />
+      <TopBar back title={t("Registro público")} />
       <T v="display">
-        {speciesById(data.f.speciesId).name} · N.º {data.f.id.toString()}
+        {t("{especie} · N.º {numero}", { especie: t(speciesById(data.f.speciesId).name), numero: data.f.id.toString() })}
       </T>
       <T soft style={{ marginTop: 8 }}>
-        Todo lo que pasó con este hallazgo, en orden. Lo guarda la red de Solana: nadie puede borrarlo ni cambiarlo, tampoco Micomar.
+        {t("Todo lo que pasó con este hallazgo, en orden. Lo guarda la red de Solana: nadie puede borrarlo ni cambiarlo, tampoco Micomar.")}
       </T>
       <View style={{ marginTop: 24 }}>
         {data.events.map((e, i) => (
@@ -69,7 +71,7 @@ export default function Registro() {
           </View>
         ))}
       </View>
-      <LinkText label="Ver la cuenta del hallazgo en el explorador de Solana" onPress={() => Linking.openURL(explorerAddress(data.f.address.toBase58()))} />
+      <LinkText label={t("Ver la cuenta del hallazgo en el explorador de Solana")} onPress={() => Linking.openURL(explorerAddress(data.f.address.toBase58()))} />
     </Screen>
   );
 }

@@ -4,16 +4,18 @@ import { useEffect, useState } from "react";
 import { Image, Pressable, View } from "react-native";
 import { useAccount } from "@/lib/account";
 import { draft } from "@/lib/draft";
-import { cellLabel, cellOf, encodeLatLon } from "@/lib/geo";
+import { cellOf, encodeLatLon } from "@/lib/geo";
 import { savePoint, upsertMine } from "@/lib/mine";
 import { dataUri, preparePhoto, type PreparedPhoto } from "@/lib/photos";
 import { SPECIES } from "@/lib/species";
 import { friendly } from "@/lib/useLoad";
 import { commitmentOf, newSalt, toBe32, toHex } from "@/lib/zk";
-import { Capsule, Hongo, Icon, Rule, Screen, Spinner, T, TopBar } from "@/ui/kit";
+import { useT, zona } from "@/ui/i18n";
+import { Capsule, Hongo, Icon, Problem, Rule, Screen, Spinner, T, TopBar } from "@/ui/kit";
 import { C } from "@/ui/theme";
 
 export default function Especie() {
+  const t = useT();
   const { account } = useAccount();
   const [photo, setPhoto] = useState<PreparedPhoto | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,38 +58,47 @@ export default function Especie() {
   };
 
   return (
-    <Screen footer={<Capsule label={speciesId == null ? "Elige la especie" : "Registrar en la zona"} onPress={save} disabled={speciesId == null || !photo} busy={busy} />}>
-      <TopBar back title="¿Qué hongo es?" />
+    <Screen footer={<Capsule label={speciesId == null ? t("Elige la especie") : t("Registrar en la zona")} onPress={save} disabled={speciesId == null || !photo} busy={busy} />}>
+      <TopBar back title={t("¿Qué hongo es?")} />
       {photo ? (
-        <Image source={{ uri: dataUri(photo.base64) }} style={{ width: "100%", height: 220, borderWidth: 2, borderColor: C.ink, backgroundColor: C.ink }} resizeMode="contain" accessibilityLabel="Tu foto del hallazgo" />
-      ) : error ? (
-        <T>{error}</T>
-      ) : (
-        <Spinner label="Quitando los datos de ubicación de la foto" />
-      )}
+        <Image source={{ uri: dataUri(photo.base64) }} style={{ width: "100%", height: 220, borderWidth: 2, borderColor: C.ink, backgroundColor: C.ink }} resizeMode="contain" accessibilityLabel={t("Tu foto del hallazgo")} />
+      ) : !error ? (
+        <Spinner label={t("Quitando los datos de ubicación de la foto")} />
+      ) : null}
+      {/* También cuando ya hay foto: si falla el guardado, el motivo tiene que verse. */}
+      {error ? <Problem text={t(error)} style={photo ? undefined : { marginTop: 8 }} /> : null}
       <View style={{ flexDirection: "row", gap: 12, marginTop: 16 }}>
         <Icon name="visibility" />
         <View style={{ flex: 1 }}>
-          <T v="label">Mira el fondo de la foto</T>
+          <T v="label">{t("Mira el fondo de la foto")}</T>
           <T v="bodyS" soft>
-            La app ya quitó de la foto los datos de ubicación. Lo que no puede quitar es lo que se ve: un cerro, un letrero o un sendero reconocible pueden delatar el lugar.
+            {t("La app ya quitó de la foto los datos de ubicación. Lo que no puede quitar es lo que se ve: un cerro, un letrero o un sendero reconocible pueden delatar el lugar.")}
           </T>
         </View>
       </View>
       <T v="bodyS" soft style={{ marginTop: 12 }}>
-        Se publicará en la zona {cellLabel(cell.cellLatMin, cell.cellLonMin)}.
+        {t("Se publicará en la zona {zona}.", { zona: zona(cell.cellLatMin, cell.cellLonMin) })}
       </T>
 
-      <View style={{ marginTop: 16 }} accessibilityRole="radiogroup">
+      <T v="title" style={{ marginTop: 24 }}>
+        {t("Tu propuesta de especie")}
+      </T>
+      <View style={{ marginTop: 4 }} accessibilityRole="radiogroup" accessibilityLabel={t("Tu propuesta de especie")}>
         {SPECIES.map((s, i) => {
           const on = speciesId === s.id;
           return (
             <View key={s.id}>
               {i > 0 ? <Rule /> : null}
-              <Pressable onPress={() => setSpeciesId(s.id)} accessibilityRole="radio" accessibilityState={{ selected: on }} style={{ minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <Pressable
+                onPress={() => setSpeciesId(s.id)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: on }}
+                android_ripple={{ color: "rgba(44,46,42,0.14)" }}
+                style={({ pressed }) => ({ minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, opacity: pressed ? 0.6 : 1 })}
+              >
                 <Hongo speciesId={s.id} size={48} />
                 <View style={{ flex: 1 }}>
-                  <T v="label">{s.name}</T>
+                  <T v="label">{t(s.name)}</T>
                   <T v="latin">{s.latin}</T>
                 </View>
                 <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: C.ink, alignItems: "center", justifyContent: "center" }}>
@@ -99,7 +110,7 @@ export default function Especie() {
         })}
       </View>
       <T v="bodyS" soft style={{ marginTop: 16 }}>
-        Es tu propuesta: dos validadores revisan la foto y confirman o corrigen la especie.
+        {t("Es tu propuesta: dos validadores revisan la foto y confirman o corrigen la especie.")}
       </T>
     </Screen>
   );

@@ -4,10 +4,12 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useAccount } from "@/lib/account";
 import { friendly } from "@/lib/useLoad";
-import { Capsule, Field, LinkText, Screen, T } from "@/ui/kit";
+import { useT } from "@/ui/i18n";
+import { Capsule, Field, LangPicker, LinkText, Problem, Screen, T } from "@/ui/kit";
 import { ZoneLegend, ZoneWindow } from "@/ui/ZoneWindow";
 
 export default function Bienvenida() {
+  const t = useT();
   const { createLocal, importLocal, connect, walletAvailable } = useAccount();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,22 +35,24 @@ export default function Bienvenida() {
       footer={
         restoring ? (
           <>
-            <Capsule label="Recuperar mi cuenta" onPress={run(() => importLocal(secret), "/permisos")} busy={busy} disabled={!secret.trim()} />
-            <LinkText label="Volver" onPress={() => setRestoring(false)} />
+            <Capsule label={t("Recuperar mi cuenta")} onPress={run(() => importLocal(secret), "/permisos")} busy={busy} disabled={!secret.trim()} />
+            <LinkText label={t("Volver")} onPress={() => setRestoring(false)} />
           </>
         ) : (
           <>
-            <Capsule label="Empezar" onPress={run(createLocal, "/respaldo")} busy={busy} />
-            {walletAvailable ? <Capsule kind="outline" label="Ya tengo una wallet" onPress={run(connect, "/permisos")} disabled={busy} /> : null}
-            <LinkText label="Tengo una clave de respaldo" onPress={() => setRestoring(true)} />
+            <Capsule label={t("Empezar")} onPress={run(createLocal, "/respaldo")} busy={busy} />
+            {walletAvailable ? <Capsule kind="outline" label={t("Ya tengo una wallet")} onPress={run(connect, "/permisos")} disabled={busy} /> : null}
+            <LinkText label={t("Tengo una clave de respaldo")} onPress={() => setRestoring(true)} />
           </>
         )
       }
     >
       <View style={{ paddingHorizontal: 24, paddingTop: 32 }}>
         <T v="headline">Micomar</T>
-        <T v="hero" style={{ marginTop: 24 }}>
-          Registra el hongo. El lugar se queda contigo.
+        {/* El idioma se elige antes que nada: es lo primero del flujo de creación de cuenta. */}
+        <LangPicker style={{ marginTop: 8 }} />
+        <T v="hero" style={{ marginTop: 16 }}>
+          {t("Registra el hongo. El lugar se queda contigo.")}
         </T>
       </View>
       <View style={{ marginTop: 24 }}>
@@ -57,16 +61,12 @@ export default function Bienvenida() {
       <View style={{ paddingHorizontal: 24 }}>
         <ZoneLegend />
         <T style={{ marginTop: 16 }}>
-          Se publica solo una zona de unos 11 km y una prueba de que tu hallazgo está dentro. El punto exacto no sale de tu teléfono.
+          {t("Se publica solo una zona de unos 11 km y una prueba de que tu hallazgo está dentro. El punto exacto no sale de tu teléfono.")}
         </T>
         {restoring ? (
-          <Field label="Clave de respaldo" value={secret} onChangeText={setSecret} multiline mono helper="La que guardaste al crear tu cuenta." />
+          <Field label={t("Clave de respaldo")} value={secret} onChangeText={setSecret} multiline mono helper={t("La que guardaste al crear tu cuenta.")} />
         ) : null}
-        {error ? (
-          <T v="bodyS" style={{ marginTop: 12 }} accessibilityLiveRegion="polite">
-            {error}
-          </T>
-        ) : null}
+        {error ? <Problem text={t(error)} /> : null}
       </View>
     </Screen>
   );

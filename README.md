@@ -4,6 +4,7 @@
 
 Entrega para la Dev3pack Global Hackathon (Solana). Una persona.
 
+- **Demo en vivo:** https://micomar.vercel.app (web; funciona en el celular y en el computador)
 - **Programa en devnet:** [`HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA`](https://explorer.solana.com/address/HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA?cluster=devnet)
 - **Diseño (Figma):** https://www.figma.com/design/GOINcy8ymCgSuh077oMAN4
 - **Tracks de partners:** Solana Mobile (app Android con Mobile Wallet Adapter) y Supabase (fotos).
@@ -103,6 +104,7 @@ Para que el jurado pueda recorrer el flujo completo sin depender de terceros, el
 
 - **Modo demostración en «Validar».** Cualquier persona puede emitir el voto de los validadores de demostración desde la app (`/api/demo-validar`). Existe solo para esta entrega: en una versión real los validadores son personas con experiencia en micología y ese modo no existe.
 - **Hallazgo N.º 0.** Lo registró el equipo para probar el flujo de punta a punta. Su ubicación es de ejemplo (zona 38,6°S 71,6°O, sector Conguillío) y no tiene foto. No es una observación real.
+- **Hallazgo N.º 1.** También es una prueba del equipo, hecha sobre la demo publicada: misma ubicación de ejemplo, y su «foto» es la ilustración de la morchella, no una fotografía.
 - **Ilustraciones.** Los dibujos de las especies son propios (`assets/hongos/`, generados con `tools/gen_hongos.py`). No hay fotos de terceros.
 
 ## Límites de esta entrega

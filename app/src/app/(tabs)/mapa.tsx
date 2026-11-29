@@ -7,12 +7,13 @@ import { PanResponder, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { G, Line, Rect, Text as SvgText } from "react-native-svg";
 import { listFindings } from "@/lib/chain";
-import { CELL, cellLabel, decodeLat, decodeLon } from "@/lib/geo";
+import { CELL, decodeLat, decodeLon } from "@/lib/geo";
 import type { Finding } from "@/lib/program";
 import { SPECIES, speciesById } from "@/lib/species";
-import { fecha, useLoad } from "@/lib/useLoad";
+import { useLoad } from "@/lib/useLoad";
 import { FabRegistrar } from "@/ui/Fab";
-import { Chip, Hongo, IconButton, LinkText, Row, Rule, Spinner, T } from "@/ui/kit";
+import { fecha, useLang, useT, zona } from "@/ui/i18n";
+import { Chip, Hongo, IconButton, LinkText, Row, Rule, Spinner, T, TopBar } from "@/ui/kit";
 import { C, F, S } from "@/ui/theme";
 
 // Vista inicial si aún no hay hallazgos: la Araucanía andina.
@@ -22,6 +23,11 @@ const ZOOMS = [28, 48, 76, 112];
 type Zone = { cellId: number; row: number; col: number; cellLatMin: number; cellLonMin: number; findings: Finding[] };
 
 export default function Mapa() {
+  const t = useT();
+  const [lang] = useLang();
+  // Rótulos de la cuadrícula: en inglés punto decimal y W para el oeste; en español y francés coma y O.
+  const grado = (v: number, neg: string, pos: string) => `${lang === "en" ? Math.abs(v).toFixed(1) : Math.abs(v).toFixed(1).replace(".", ",")}°${v < 0 ? neg : pos}`;
+  const oeste = lang === "en" ? "W" : "O";
   const { data, error, loading, reload } = useLoad(listFindings, []);
   const [species, setSpecies] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
@@ -79,23 +85,26 @@ export default function Mapa() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.water }} edges={["top"]}>
       <View style={{ width: "100%", maxWidth: S.maxWidth, alignSelf: "center", flex: 1 }}>
-        <View style={{ height: 64, flexDirection: "row", alignItems: "center", paddingLeft: S.margin, paddingRight: 12 }}>
-          <T v="headline" style={{ flex: 1 }} accessibilityRole="header">
-            Micomar
-          </T>
-          <IconButton name="refresh" label="Actualizar el mapa" onPress={reload} />
-          <IconButton name="person-outline" label="Cuenta y ajustes" onPress={() => router.push("/cuenta")} />
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ paddingHorizontal: S.margin, gap: 8 }}>
-          <Chip label="Todas" selected={species == null} onPress={() => setSpecies(null)} />
+        <TopBar
+          large
+          title="Micomar"
+          right={
+            <>
+              <IconButton name="refresh" label={t("Actualizar el mapa")} onPress={reload} />
+              <IconButton name="person-outline" label={t("Cuenta y ajustes")} onPress={() => router.push("/cuenta")} />
+            </>
+          }
+        />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ paddingHorizontal: S.margin, paddingBottom: 4, gap: 8 }} accessibilityLabel={t("Filtrar por especie")}>
+          <Chip label={t("Todas")} selected={species == null} onPress={() => setSpecies(null)} />
           {SPECIES.map((s) => (
-            <Chip key={s.id} label={s.name} selected={species === s.id} onPress={() => setSpecies(species === s.id ? null : s.id)} />
+            <Chip key={s.id} label={t(s.name)} selected={species === s.id} onPress={() => setSpecies(species === s.id ? null : s.id)} />
           ))}
         </ScrollView>
 
         <View style={{ flex: 1, backgroundColor: C.land, borderTopWidth: 2, borderColor: C.ink, overflow: "hidden" }} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...pan.panHandlers}>
           {size.w > 0 ? (
-            <Svg width={size.w} height={size.h} accessibilityLabel="Mapa por zonas de 0,1 grados">
+            <Svg width={size.w} height={size.h} accessibilityLabel={t("Mapa por zonas de 0,1 grados")}>
               <G>
                 {Array.from({ length: cols * 2 + 2 }, (_, i) => col0 + i).map((col) => (
                   <Line key={`c${col}`} x1={toX(col)} y1={0} x2={toX(col)} y2={size.h} stroke={C.ink} strokeWidth={1} strokeDasharray="3 6" strokeOpacity={0.3} />
@@ -108,8 +117,8 @@ export default function Mapa() {
                   .map((col) => {
                     const lon = decodeLon(col * CELL);
                     return (
-                      <SvgText key={`lc${col}`} x={toX(col) + 4} y={14} fontFamily={F.medium} fontSize={11} fill={C.ink}>
-                        {`${Math.abs(lon).toFixed(1).replace(".", ",")}°${lon < 0 ? "O" : "E"}`}
+                      <SvgText key={`lc${col}`} x={toX(col) + 4} y={14} fontFamily={F.medium} fontSize={12} fill={C.ink}>
+                        {grado(lon, oeste, "E")}
                       </SvgText>
                     );
                   })}
@@ -118,8 +127,8 @@ export default function Mapa() {
                   .map((row) => {
                     const lat = decodeLat(row * CELL);
                     return (
-                      <SvgText key={`lr${row}`} x={4} y={toY(row) - 4} fontFamily={F.medium} fontSize={11} fill={C.ink}>
-                        {`${Math.abs(lat).toFixed(1).replace(".", ",")}°${lat < 0 ? "S" : "N"}`}
+                      <SvgText key={`lr${row}`} x={4} y={toY(row) - 4} fontFamily={F.medium} fontSize={12} fill={C.ink}>
+                        {grado(lat, "S", "N")}
                       </SvgText>
                     );
                   })}
@@ -140,7 +149,11 @@ export default function Mapa() {
                     key={z.cellId}
                     onPress={() => setSelected(on ? null : z.cellId)}
                     accessibilityRole="button"
-                    accessibilityLabel={`Zona ${cellLabel(z.cellLatMin, z.cellLonMin)}: ${z.findings.length} ${z.findings.length === 1 ? "hallazgo verificado" : "hallazgos verificados"}`}
+                    accessibilityLabel={
+                      z.findings.length === 1
+                        ? t("Zona {zona}: {n} hallazgo verificado", { zona: zona(z.cellLatMin, z.cellLonMin), n: z.findings.length })
+                        : t("Zona {zona}: {n} hallazgos verificados", { zona: zona(z.cellLatMin, z.cellLonMin), n: z.findings.length })
+                    }
                     style={{ position: "absolute", left: toX(z.col) + px / 2 - hit / 2, top: toY(z.row + 1) + px / 2 - hit / 2, width: hit, height: hit, alignItems: "center", justifyContent: "center" }}
                   >
                     <View style={{ minWidth: 40, height: 28, borderRadius: 14, paddingHorizontal: 10, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: C.ink, backgroundColor: on ? C.ink : C.sun }}>
@@ -155,35 +168,35 @@ export default function Mapa() {
 
           <View style={{ position: "absolute", left: 12, bottom: 16, gap: 8 }}>
             {[
-              { icon: "add" as const, label: "Acercar", to: Math.min(zoom + 1, ZOOMS.length - 1) },
-              { icon: "remove" as const, label: "Alejar", to: Math.max(zoom - 1, 0) },
+              { icon: "add" as const, label: t("Acercar"), to: zoom + 1 },
+              { icon: "remove" as const, label: t("Alejar"), to: zoom - 1 },
             ].map((b) => (
-              <View key={b.label} style={{ backgroundColor: C.water, borderWidth: 2, borderColor: C.ink, borderRadius: 8 }}>
-                <IconButton name={b.icon} label={b.label} onPress={() => setZoom(b.to)} />
+              <View key={b.icon} style={{ backgroundColor: C.water, borderWidth: 2, borderColor: C.ink, borderRadius: 8 }}>
+                <IconButton name={b.icon} label={b.label} onPress={() => setZoom(b.to)} disabled={b.to < 0 || b.to >= ZOOMS.length} />
               </View>
             ))}
           </View>
 
           {loading && !data ? (
             <View style={{ position: "absolute", top: 24, alignSelf: "center", backgroundColor: C.water, borderWidth: 2, borderColor: C.ink, borderRadius: 4, paddingHorizontal: 16 }}>
-              <Spinner label="Leyendo el registro público" />
+              <Spinner label={t("Leyendo el registro público")} />
             </View>
           ) : null}
           {!loading && !error && zones.length === 0 ? (
             <View style={{ position: "absolute", top: 24, left: 24, right: 24, backgroundColor: C.water, borderWidth: 2, borderColor: C.ink, borderRadius: 4, padding: 16 }}>
-              <T v="title">{species == null ? "Todavía no hay zonas con hallazgos verificados" : `Sin hallazgos verificados de ${speciesById(species).name.toLowerCase()}`}</T>
+              <T v="title">{species == null ? t("Todavía no hay zonas con hallazgos verificados") : t("Sin hallazgos verificados de {especie}", { especie: t(speciesById(species).name).toLowerCase() })}</T>
               <T v="bodyS" soft style={{ marginTop: 4 }}>
-                Una zona aparece cuando dos validadores confirman la especie de un hallazgo.
+                {t("Una zona aparece cuando dos validadores confirman la especie de un hallazgo.")}
               </T>
             </View>
           ) : null}
           {error ? (
             <View style={{ position: "absolute", top: 24, left: 24, right: 24, backgroundColor: C.water, borderWidth: 2, borderColor: C.ink, borderRadius: 4, padding: 16 }}>
-              <T v="title">No se pudo leer el mapa</T>
+              <T v="title">{t("No se pudo leer el mapa")}</T>
               <T v="bodyS" soft style={{ marginTop: 4 }}>
-                {error}
+                {t(error)}
               </T>
-              <LinkText label="Volver a intentar" onPress={reload} />
+              <LinkText label={t("Volver a intentar")} onPress={reload} />
             </View>
           ) : null}
 
@@ -194,12 +207,14 @@ export default function Mapa() {
           <View style={{ maxHeight: "52%", backgroundColor: C.water, borderWidth: 2, borderBottomWidth: 0, borderColor: C.ink, borderTopLeftRadius: 28, borderTopRightRadius: 28, marginTop: -28 }}>
             <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: S.margin, paddingRight: 12, paddingTop: 8 }}>
               <View style={{ flex: 1 }}>
-                <T v="title">Zona {cellLabel(zone.cellLatMin, zone.cellLonMin)}</T>
+                <T v="title">{t("Zona {zona}", { zona: zona(zone.cellLatMin, zone.cellLonMin) })}</T>
                 <T v="bodyS" soft>
-                  {zone.findings.length} {zone.findings.length === 1 ? "hallazgo verificado" : "hallazgos verificados"} · cuadrado de unos 11 km
+                  {zone.findings.length === 1
+                    ? t("{n} hallazgo verificado · cuadrado de unos 11 km", { n: zone.findings.length })
+                    : t("{n} hallazgos verificados · cuadrado de unos 11 km", { n: zone.findings.length })}
                 </T>
               </View>
-              <IconButton name="close" label="Cerrar la zona" onPress={() => setSelected(null)} />
+              <IconButton name="close" label={t("Cerrar la zona")}onPress={() => setSelected(null)} />
             </View>
             <ScrollView contentContainerStyle={{ paddingHorizontal: S.margin, paddingBottom: 16 }}>
               {zone.findings.map((f, i) => {
@@ -209,9 +224,9 @@ export default function Mapa() {
                     {i > 0 ? <Rule /> : null}
                     <Row
                       left={<Hongo speciesId={f.speciesId} size={44} />}
-                      title={sp.name}
+                      title={t(sp.name)}
                       latin={sp.latin}
-                      subtitle={`N.º ${f.id} · ${fecha(f.createdAt)}`}
+                      subtitle={t("N.º {id} · {fecha}", { id: f.id, fecha: fecha(f.createdAt) })}
                       onPress={() => router.push(`/hallazgo/${f.id}`)}
                     />
                   </View>

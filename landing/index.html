@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micomar · Un mapa de hongos que no marca el punto exacto</title>
+  <meta name="description" content="Registras un hallazgo y se publica solo una zona de unos 11 km, con una prueba de que el hallazgo está dentro. El punto exacto no sale de tu teléfono.">
+  <meta name="theme-color" content="#F5F1E4">
+  <link rel="canonical" href="https://micomar.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="https://micomar.xyz/">
+  <meta property="og:title" content="Micomar · Un mapa de hongos que no marca el punto exacto">
+  <meta property="og:description" content="Se publica solo una zona de unos 11 km. El punto exacto no sale de tu teléfono.">
+  <meta property="og:image" content="https://micomar.xyz/assets/marca/banner-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/icono-512.png">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- URL de la app: https://micomar.vercel.app (tres botones «Abrir la app»). -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <svg width="0" height="0" class="oculto" aria-hidden="true" focusable="false">
+    <symbol id="lobulo-1" viewBox="0 0 200 200"><path d="M182.6 78.3Q192.9 100.3 179.1 125.3Q165.3 150.3 152.7 167.1Q140.1 183.8 107.6 182.4Q75.1 180.9 50.4 168.9Q25.7 156.9 21.1 132.9Q16.5 108.9 20.1 78.6Q23.6 48.2 44.4 36.2Q65.1 24.2 96 16.8Q126.9 9.3 149.6 32.8Q172.3 56.3 182.6 78.3Z"/></symbol>
+    <symbol id="lobulo-2" viewBox="0 0 200 200"><path d="M177.9 64.2Q191.5 93.2 172.9 127.7Q154.3 162.1 132.1 177.7Q109.9 193.3 80.4 182.1Q50.9 170.9 32.3 154.2Q13.7 137.5 18.3 102.3Q22.9 67.2 45.8 40.7Q68.7 14.1 97.1 17.5Q125.4 20.9 144.8 28Q164.2 35.1 177.9 64.2Z"/></symbol>
+    <symbol id="lobulo-3" viewBox="0 0 200 200"><path d="M182.8 73.4Q190.5 101.7 183.1 118.8Q175.8 135.9 161.7 157.2Q147.6 178.5 113.5 180Q79.3 181.5 61.9 177Q44.4 172.4 32.4 149.6Q20.4 126.7 14.7 105.2Q9 83.7 28.7 59.2Q48.4 34.7 70.9 22.2Q93.4 9.6 112.1 15.7Q130.8 21.8 153 33.4Q175.1 45.1 182.8 73.4Z"/></symbol>
+    <symbol id="lobulo-4" viewBox="0 0 200 200"><path d="M178.5 71.2Q192.5 98.5 181.4 122.4Q170.2 146.2 147 167.8Q123.8 189.3 94.7 182Q65.5 174.7 44.4 160.7Q23.2 146.7 19.2 125.5Q15.2 104.4 16.8 80.3Q18.5 56.3 49.6 36.7Q80.7 17.1 106.9 14.8Q133.1 12.5 148.7 28.3Q164.4 44 178.5 71.2Z"/></symbol>
+    <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="visto" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="limite" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="portada">
+    <header class="barra">
+      <a class="marca" href="./"><img src="assets/marca/logo.svg" alt="Micomar" width="382" height="80"></a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#especies">Especies</a></li>
+          <li><a href="#garantias">Qué protege</a></li>
+          <li><a href="#estado">En qué está</a></li>
+        </ul>
+      </nav>
+      <a class="capsula capsula--chica" href="https://micomar.vercel.app">
+        Abrir la app
+        <span class="perilla" aria-hidden="true"><svg width="18" height="18"><use href="#flecha"/></svg></span>
+      </a>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero__texto">
+          <h1 id="titulo">Un mapa de hongos que sirve para protegerlos y no para saquearlos.</h1>
+          <p class="bajada">Registras un hallazgo y se publica solo una zona de unos 11&nbsp;km, con una prueba de que el hallazgo está dentro. El punto exacto no sale de tu teléfono.</p>
+          <div class="acciones">
+            <a class="capsula" href="https://micomar.vercel.app">
+              Abrir la app
+              <span class="perilla" aria-hidden="true"><svg width="20" height="20"><use href="#flecha"/></svg></span>
+            </a>
+            <a class="enlace" href="https://github.com/Micoh18/Micomar">Ver el código</a>
+          </div>
+          <p class="aviso">Es una demostración en devnet, la red de pruebas de Solana. No necesitas criptomonedas: la app paga las comisiones y tú solo confirmas.</p>
+        </div>
+
+        <div class="mapa" role="group" aria-label="Qué se ve de un hallazgo">
+          <div class="tierra" aria-hidden="true">
+            <img src="assets/mapa/isla.svg" alt="" width="922" height="961">
+            <img class="laguna" src="assets/mapa/laguna.svg" alt="" width="204" height="164">
+            <span class="laguna-rotulo">Laguna Conguillío</span>
+          </div>
+
+          <input type="radio" name="vista" id="vista-publica" checked>
+          <input type="radio" name="vista" id="vista-telefono">
+          <div class="fichas">
+            <label class="ficha" for="vista-publica"><svg width="16" height="16" aria-hidden="true"><use href="#visto"/></svg>En el mapa público</label>
+            <label class="ficha" for="vista-telefono"><svg width="16" height="16" aria-hidden="true"><use href="#visto"/></svg>En tu teléfono</label>
+          </div>
+
+          <div class="marco">
+            <div class="ventana">
+              <span class="rotulo">Zona publicada</span>
+              <span class="punto" aria-hidden="true"></span>
+              <p class="coordenadas">38,6°S 71,6°O<small>Zona de ejemplo, sector Conguillío</small></p>
+            </div>
+          </div>
+
+          <ul class="leyenda">
+            <li><span class="signo-zona" aria-hidden="true"></span><span>Zona pública: un cuadrado de unos 11&nbsp;km de lado.</span></li>
+            <li class="solo-publica"><span class="signo-vacio" aria-hidden="true"></span><span>El punto exacto no está en el mapa ni en ningún servidor.</span></li>
+            <li class="solo-telefono"><span class="signo-punto" aria-hidden="true"></span><span>Tu punto exacto. Existe solo aquí, en tu teléfono.</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="seccion" aria-labelledby="t-problema">
+    <div class="contenedor dos">
+      <h2 id="t-problema">Los datos que más importan son los que menos se comparten.</h2>
+      <div>
+        <p>Quien encuentra un hongo raro o cotizado prefiere no reportarlo: el punto exacto que le sirve a la ciencia también le sirve a quien quiere llevárselo todo.</p>
+        <p>Las plataformas actuales ocultan la ubicación en la vista pública, pero guardan el punto exacto en su servidor y lo comparten según su propia política.</p>
+        <p><strong>Micomar no tiene ese punto.</strong> Publica la zona y una prueba de conocimiento cero de que el hallazgo está dentro de ella. Si alguien quiere el lugar exacto, te lo tiene que pedir a ti.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-libro" style="padding-top:0">
+    <div class="contenedor">
+      <h2 id="t-libro">Qué sale de tu teléfono y qué se queda.</h2>
+      <div class="libro">
+        <div>
+          <h3><span class="signo-zona" aria-hidden="true"></span>Se publica</h3>
+          <dl>
+            <div><dt>La zona</dt><dd>Una celda de 0,1°, unos 11&nbsp;km de lado.</dd></div>
+            <div><dt>La especie que propones</dt><dd>Dos validadores la confirman mirando la foto.</dd></div>
+            <div><dt>La foto, sin metadatos</dt><dd>La app borra los datos EXIF antes de subirla. El fondo de la foto igual puede delatar el lugar, y la app te lo advierte.</dd></div>
+            <div><dt>Una huella del punto</dt><dd>Un número que amarra el hallazgo a su punto sin revelarlo.</dd></div>
+            <div><dt>La prueba</dt><dd>Demuestra que el punto está dentro de la zona. El programa la verifica en Solana.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3><span class="signo-punto" aria-hidden="true"></span>Se queda en tu teléfono</h3>
+          <dl>
+            <div><dt>El punto exacto</dt><dd>No está en ningún servidor ni en la cadena.</dd></div>
+            <div><dt>La sal</dt><dd>El número secreto que acompaña al punto para calcular la huella.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="costa" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 72V42.2Q0 42.2 40.6 31.4Q81.3 20.6 124 40.8Q166.7 60.9 204.9 35.3Q243.1 9.8 288 30.3Q332.8 50.8 377.6 32.2Q422.3 13.6 475.3 33.1Q528.2 52.6 570 35.7Q611.8 18.7 640.8 28.8Q669.8 39 714.6 31Q759.4 23.1 810.3 41.7Q861.1 60.3 888.5 44.2Q916 28 962.2 41.8Q1008.3 55.6 1057.6 38.5Q1106.9 21.4 1142.3 31.5Q1177.8 41.5 1213.9 28.7Q1250.1 15.8 1313.3 31.7Q1376.4 47.5 1408.2 31.5L1440 15.4V72Z"/></svg>
+  <section class="bosque" id="como-funciona" aria-labelledby="t-como">
+    <div class="contenedor">
+      <h2 id="t-como">Cómo funciona</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Registras</h3>
+          <p>Tomas la foto y eliges la especie. El teléfono calcula la zona y genera la prueba; tú solo confirmas.</p>
+        </li>
+        <li>
+          <h3>Dos personas validan</h3>
+          <p>Dos validadores de una lista cerrada confirman la especie desde la foto. Con dos confirmaciones, el hallazgo aparece en el mapa.</p>
+        </li>
+        <li>
+          <h3>Ganas la insignia</h3>
+          <p>La insignia de esa especie queda atada a tu cuenta. No se vende ni se regala.</p>
+        </li>
+        <li>
+          <h3>Alguien pide el punto</h3>
+          <p>Un investigador pide el punto exacto y explica para qué. Tú decides. Si aceptas, el punto se cifra en tu teléfono solo para esa persona, que comprueba que coincide con la huella publicada.</p>
+        </li>
+        <li>
+          <h3>Todo queda anotado</h3>
+          <p>Cada solicitud y cada respuesta quedan en un registro público que no se puede borrar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <svg class="costa costa--sur" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 72V40.7Q0 40.7 51.5 30.6Q103 20.6 139.9 31.7Q176.8 42.8 224.5 31.8Q272.2 20.8 319.6 40.2Q367 59.6 419.6 41.3Q472.2 23 535.5 41.2Q598.9 59.4 633.9 35.1Q668.9 10.8 723.4 33.5Q778 56.1 828 36.9Q878.1 17.8 905.1 27Q932.2 36.1 982.8 22.9Q1033.4 9.7 1082.2 32.3Q1130.9 55 1180.3 36.8Q1229.7 18.7 1286.8 29.9Q1343.9 41.2 1391.9 27.8L1440 14.3V72Z"/></svg>
+
+  <section class="seccion" id="especies" aria-labelledby="t-especies">
+    <div class="contenedor">
+      <h2 id="t-especies">Doce especies para empezar.</h2>
+      <p class="entrada">Cada hallazgo verificado te deja la insignia de su especie. El catálogo es corto y de ejemplo; los dibujos son propios, hechos para Micomar.</p>
+      <div class="especies">
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-1"/></svg><img src="assets/hongos/diguene.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Digüeñe <i lang="la">Cyttaria espinosae</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-2"/></svg><img src="assets/hongos/pinatra.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Pinatra <i lang="la">Cyttaria hariotii</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-3"/></svg><img src="assets/hongos/morchella.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Morchella <i lang="la">Morchella sp.</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-4"/></svg><img src="assets/hongos/changle.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Changle <i lang="la">Ramaria flava</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-3"/></svg><img src="assets/hongos/lengua-de-vaca.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Lengua de vaca <i lang="la">Fistulina antarctica</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-1"/></svg><img src="assets/hongos/loyo.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Loyo <i lang="la">Boletus loyo</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-4"/></svg><img src="assets/hongos/gargal.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Gargal <i lang="la">Grifola gargal</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-2"/></svg><img src="assets/hongos/hongo-de-pino.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Hongo de pino <i lang="la">Suillus luteus</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-1"/></svg><img src="assets/hongos/amanita-roja.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Amanita roja <i lang="la">Amanita muscaria</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-3"/></svg><img src="assets/hongos/lactario.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Lactario <i lang="la">Lactarius deliciosus</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-2"/></svg><img src="assets/hongos/hongo-ostra.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Hongo ostra <i lang="la">Pleurotus ostreatus</i></figcaption></figure>
+        <figure><div class="insignia"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lobulo-4"/></svg><img src="assets/hongos/cortinario.svg" alt="" width="240" height="240" loading="lazy"></div><figcaption>Cortinario <i lang="la">Cortinarius magellanicus</i></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion tinta" id="garantias" aria-labelledby="t-garantias">
+    <div class="contenedor">
+      <h2 id="t-garantias">Qué protege y qué no.</h2>
+      <p class="entrada">Una promesa de privacidad vale lo que valen sus límites. Estos son los de Micomar.</p>
+      <div class="garantias">
+        <div>
+          <h3><span class="sello sello--lleno" aria-hidden="true"><svg width="18" height="18"><use href="#visto"/></svg></span>Protege</h3>
+          <ul>
+            <li>El punto exacto no está en ningún servidor ni en la cadena.</li>
+            <li>Solo se publica la zona.</li>
+            <li>Cada acceso al punto lo apruebas tú, y queda registrado.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="sello" aria-hidden="true"><svg width="18" height="18"><use href="#limite"/></svg></span>No puede evitar</h3>
+          <ul>
+            <li>Un GPS falsificado. La prueba demuestra que el punto que entregó el teléfono está en la zona, no que el teléfono dijera la verdad.</li>
+            <li>Que el fondo de la foto delate el lugar.</li>
+            <li>Que tu dirección pública muestre tu actividad.</li>
+            <li>Que quien recibe un punto lo filtre. Queda registrado quién lo recibió.</li>
+            <li>Que pierdas el teléfono: los puntos existen solo ahí.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="estado" aria-labelledby="t-estado">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-estado">En qué está hoy.</h2>
+        <p>Micomar se construyó para la Dev3pack Global Hackathon sobre Solana. Lo hizo una sola persona.</p>
+        <p>Corre únicamente en devnet. El programa no está auditado y la ceremonia del circuito es de desarrollo, así que todavía no es apto para hallazgos reales que haya que proteger.</p>
+        <p>Para que el recorrido completo se pueda probar, los validadores de la demostración los opera el propio equipo. Está declarado en el README.</p>
+        <p>La idea viene de Mycoregen, un proyecto de micología del mismo autor que ganó en Stellar Chile (DoraHacks). El código de Micomar es nuevo.</p>
+      </div>
+      <dl class="ficha-tecnica">
+        <div><dt>Red</dt><dd>Solana devnet</dd></div>
+        <div><dt>Programa</dt><dd><a class="llave" href="https://explorer.solana.com/address/HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA?cluster=devnet">HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA</a></dd></div>
+        <div><dt>Código</dt><dd><a href="https://github.com/Micoh18/Micomar">github.com/Micoh18/Micomar</a></dd></div>
+        <div><dt>Plataforma</dt><dd>App Android y versión web</dd></div>
+        <div><dt>Contacto</dt><dd><a href="mailto:contact@micomar.xyz">contact@micomar.xyz</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <svg class="costa" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 72V50.3Q0 50.3 34 37.5Q68 24.7 112.3 31.2Q156.7 37.7 216.9 28Q277.1 18.4 313.3 37.1Q349.5 55.8 395 42.9Q440.5 29.9 482.5 36.2Q524.6 42.4 577.6 34.7Q630.7 26.9 687.6 34.9Q744.5 43 786 27.9Q827.6 12.8 850.5 36.2Q873.5 59.7 937.4 35.9Q1001.3 12 1032.8 34.8Q1064.3 57.6 1106 37.1Q1147.7 16.7 1216.9 34Q1286.2 51.4 1327.3 40.2Q1368.3 29.1 1404.2 44.1L1440 59.1V72Z"/></svg>
+  <footer class="cierre">
+    <div class="contenedor">
+      <h2>El lugar exacto es de quien lo encontró.</h2>
+      <div class="acciones">
+        <a class="capsula" href="https://micomar.vercel.app">
+          Abrir la app
+          <span class="perilla" aria-hidden="true"><svg width="20" height="20"><use href="#flecha"/></svg></span>
+        </a>
+      </div>
+      <p class="contacto">¿Trabajas con hongos o quieres validar especies? Escribe a <a href="mailto:contact@micomar.xyz">contact@micomar.xyz</a>.</p>
+      <div class="pie">
+        <p>Micomar · Entrega para la Dev3pack Global Hackathon</p>
+        <p><a href="https://github.com/Micoh18/Micomar">Código</a></p>
+        <p><a href="https://explorer.solana.com/address/HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA?cluster=devnet">Programa en devnet</a></p>
+        <p><a href="mailto:contact@micomar.xyz">contact@micomar.xyz</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,15 +1,17 @@
 import { router } from "expo-router";
 import { Pressable } from "react-native";
+import { useT } from "@/ui/i18n";
 import { Icon, T } from "./kit";
 import { C } from "./theme";
 
 /** FAB extendido «Registrar»: sol con trazo de tinta, sobre la barra de navegación. */
 export function FabRegistrar() {
+  const t = useT();
   return (
     <Pressable
       onPress={() => router.push("/registrar")}
       accessibilityRole="button"
-      accessibilityLabel="Registrar un hallazgo"
+      accessibilityLabel={t("Registrar un hallazgo")}
       style={({ pressed }) => ({
         position: "absolute",
         right: 16,
@@ -27,7 +29,7 @@ export function FabRegistrar() {
       })}
     >
       <Icon name="add" />
-      <T v="label">Registrar</T>
+      <T v="label">{t("Registrar")}</T>
     </Pressable>
   );
 }

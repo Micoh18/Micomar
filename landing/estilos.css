@@ -1,0 +1,701 @@
+/* Micomar · landing estática. Sigue DESIGN.md: tierra, agua y tinta planas;
+   la zona es un cuadrado exacto; el coral es solo el punto privado. Solo tema claro. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("assets/fonts/schibsted-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("assets/fonts/roboto-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --land: #8ED462;
+  --water: #F5F1E4;
+  --ink: #2C2E2A;
+  --ink-soft: #4A4D45;
+  --sun: #F5E211;
+  --coral: #FF705D;
+  --pond: #4FA6E3;
+
+  --grotesk: "Schibsted Grotesk", Roboto, system-ui, sans-serif;
+  --texto: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+
+  --margen: clamp(24px, 5vw, 72px);
+  --aire: clamp(72px, 9vw, 136px);
+  --celda: clamp(216px, 23vw, 352px);
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  scrollbar-color: var(--ink) var(--water);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--water);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--sun); color: var(--ink); }
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--grotesk);
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 0.9rem + 3.1vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.tinta :focus-visible { outline-color: var(--water); }
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.salto {
+  position: absolute;
+  left: var(--margen);
+  top: -80px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--water);
+  font-weight: 500;
+}
+.salto:focus { top: 12px; }
+
+.contenedor {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.seccion { padding-block: var(--aire); }
+.seccion > .contenedor > h2 { max-width: 18ch; }
+.entrada {
+  max-width: 62ch;
+  margin-top: 20px;
+  color: var(--ink-soft);
+}
+
+/* ── Cápsula ─────────────────────────────────────────── */
+
+.capsula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  min-width: min(100%, 264px);
+  padding: 8px 8px 8px 24px;
+  border-radius: 28px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 500 1rem/1.25 var(--texto);
+  text-decoration: none;
+  transition: transform 0.2s var(--salida);
+}
+.capsula .perilla {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+  transition: transform 0.35s var(--salida);
+}
+.capsula:hover .perilla { transform: translateX(4px); }
+.capsula:active { transform: scale(0.98); }
+.capsula:focus-visible { border-radius: 28px; outline-offset: 4px; }
+
+.capsula--chica {
+  min-height: 48px;
+  min-width: 0;
+  gap: 14px;
+  padding: 6px 6px 6px 18px;
+  font-size: 0.875rem;
+}
+.capsula--chica .perilla { width: 36px; height: 36px; }
+
+/* ── Portada: barra + mapa ───────────────────────────── */
+
+.portada {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.barra {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 80px;
+  padding-inline: var(--margen);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.marca img { width: auto; height: 36px; }
+.barra nav { margin-left: auto; }
+.barra nav ul { display: flex; gap: 4px; }
+.barra nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.barra nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.hero { padding: 24px var(--margen) 0; }
+
+.hero__texto {
+  position: relative;
+  z-index: 2;
+  max-width: 46rem;
+}
+.bajada {
+  max-width: 34ch;
+  margin-top: 24px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.4;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.aviso {
+  max-width: 44ch;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* El mapa: una isla de tierra recortada a mano y la zona como cuadrado exacto. */
+.mapa {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 28px;
+  min-height: min(168vw, 760px);
+  margin: 40px calc(var(--margen) * -1) 0;
+  padding-inline: var(--margen);
+}
+.tierra {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: min(168vw, 760px);
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+.tierra > img:first-child { width: 100%; height: auto; }
+.tierra .laguna,
+.tierra .laguna-rotulo { display: none; position: absolute; }
+.tierra .laguna { left: 66%; top: 44%; width: 15%; height: auto; }
+.tierra .laguna-rotulo {
+  left: 63%;
+  top: 58.5%;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--pond);
+  font: 500 clamp(0.8125rem, 1.25vw, 1.125rem)/1.25 var(--texto);
+  white-space: nowrap;
+}
+
+.mapa input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.fichas { display: flex; gap: 8px; }
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--water);
+  font: 500 0.875rem/1.25 var(--texto);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.ficha svg { display: none; }
+#vista-publica:checked ~ .fichas [for="vista-publica"],
+#vista-telefono:checked ~ .fichas [for="vista-telefono"] {
+  background: var(--ink);
+  color: var(--water);
+  padding-left: 12px;
+}
+#vista-publica:checked ~ .fichas [for="vista-publica"] svg,
+#vista-telefono:checked ~ .fichas [for="vista-telefono"] svg { display: block; }
+#vista-publica:focus-visible ~ .fichas [for="vista-publica"],
+#vista-telefono:focus-visible ~ .fichas [for="vista-telefono"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.marco {
+  position: relative;
+  width: var(--celda);
+  aspect-ratio: 1;
+}
+/* Grilla de celdas de 0,1°: el cuadrado siempre cae sobre ella. */
+.marco::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--celda) * -4);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0H100M0 0V100' fill='none' stroke='%232C2E2A' stroke-opacity='.22' stroke-width='.8' stroke-dasharray='1.5 2.5'/%3E%3C/svg%3E") 0 0 / var(--celda) var(--celda);
+  pointer-events: none;
+}
+.ventana {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ink);
+  background: var(--water);
+}
+.rotulo {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  font: 500 0.8125rem/1.25 var(--texto);
+  white-space: nowrap;
+}
+.coordenadas {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 700 clamp(1.125rem, 0.9rem + 0.9vw, 1.75rem)/1.05 var(--grotesk);
+  letter-spacing: -0.03em;
+}
+.coordenadas small {
+  display: block;
+  margin-top: 4px;
+  font: 400 0.75rem/1.3 var(--texto);
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.punto {
+  position: absolute;
+  left: 61%;
+  top: 34%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 0.2s, transform 0.5s var(--salida);
+}
+.punto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0.32;
+}
+#vista-telefono:checked ~ .marco .punto {
+  opacity: 1;
+  transform: none;
+}
+#vista-telefono:checked ~ .marco .punto::before {
+  animation: halo 0.9s var(--salida) both;
+}
+@keyframes halo {
+  from { transform: scale(3.2); opacity: 0; }
+  to { transform: none; opacity: 0.32; }
+}
+
+.leyenda {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 22rem);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.leyenda li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.leyenda li > span:first-child { margin-top: 2px; }
+.signo-zona {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--ink);
+  background: var(--water);
+}
+.signo-vacio {
+  width: 18px;
+  height: 18px;
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+}
+.signo-punto {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--coral);
+}
+.solo-telefono { display: none !important; }
+#vista-telefono:checked ~ .leyenda .solo-telefono { display: grid !important; }
+#vista-telefono:checked ~ .leyenda .solo-publica { display: none; }
+
+@media (min-width: 1080px) {
+  .hero {
+    --isla: min(62vw, 880px);
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    align-items: start;
+    padding-top: 0;
+    padding-bottom: 24px;
+  }
+  .hero__texto {
+    padding-top: clamp(40px, 9vh, 112px);
+    padding-right: 24px;
+  }
+  .mapa {
+    min-height: var(--isla);
+    margin: -32px 0 0;
+    padding: 0;
+  }
+  .tierra {
+    width: var(--isla);
+    transform: translate(-41%, -50%);
+  }
+  .tierra .laguna,
+  .tierra .laguna-rotulo { display: block; }
+}
+
+@media (max-width: 720px) {
+  .barra nav { display: none; }
+  .barra { justify-content: space-between; gap: 12px; }
+  .marca img { height: 32px; }
+}
+
+/* ── Problema ────────────────────────────────────────── */
+
+.dos {
+  display: grid;
+  gap: 32px clamp(40px, 6vw, 96px);
+}
+.dos > div { display: grid; gap: 20px; align-content: start; max-width: 62ch; }
+.dos strong { font-weight: 500; }
+@media (min-width: 900px) {
+  .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ── Qué se publica y qué se queda ───────────────────── */
+
+.libro {
+  display: grid;
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 2px solid var(--ink);
+}
+.libro > div { padding-block: 28px 8px; }
+.libro > div + div { border-top: 2px solid var(--ink); }
+.libro h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.libro dl > div {
+  display: grid;
+  gap: 4px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--ink);
+}
+.libro dt { font-weight: 500; }
+.libro dd { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.45; }
+@media (min-width: 900px) {
+  .libro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .libro > div:first-child { padding-right: clamp(32px, 4vw, 56px); }
+  .libro > div + div {
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+    padding-left: clamp(32px, 4vw, 56px);
+  }
+  .libro > div:first-child dl > div { grid-template-columns: 13rem 1fr; }
+}
+
+/* ── Cómo funciona: banda de tierra a sangre ─────────── */
+
+.costa {
+  width: 100%;
+  height: clamp(32px, 5vw, 72px);
+  margin-bottom: -1px;
+  fill: var(--land);
+}
+.costa--sur { margin: -1px 0 0; transform: rotate(180deg); }
+
+.bosque {
+  background: var(--land);
+  padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 104px);
+}
+.pasos {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--ink);
+  counter-reset: paso;
+}
+.pasos li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px 20px;
+  align-items: start;
+  padding-block: 22px;
+  border-top: 1px solid var(--ink);
+  counter-increment: paso;
+}
+.pasos li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  font: 500 0.875rem/1 var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+.pasos h3 { align-self: center; }
+.pasos p { grid-column: 2; max-width: 58ch; }
+@media (min-width: 900px) {
+  .pasos li { grid-template-columns: 44px 15rem 1fr; gap: 8px 32px; }
+  .pasos p { grid-column: 3; }
+}
+
+/* ── Especies ────────────────────────────────────────── */
+
+.especies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 12px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.especies figure { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.insignia {
+  position: relative;
+  width: min(100%, 176px);
+  aspect-ratio: 1;
+}
+.insignia svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--land);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  transition: transform 0.6s var(--salida);
+}
+.insignia img {
+  position: absolute;
+  inset: 19%;
+  width: 62%;
+  height: 62%;
+}
+.especies figure:hover .insignia svg { transform: rotate(14deg); }
+.especies figcaption { font-size: 0.875rem; line-height: 1.35; font-weight: 500; }
+.especies figcaption i {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 720px) {
+  .especies { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+}
+@media (min-width: 1040px) {
+  .especies { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ── Qué protege y qué no: bloque de tinta ───────────── */
+
+.tinta {
+  background: var(--ink);
+  color: var(--water);
+}
+.tinta ::selection { background: var(--sun); color: var(--ink); }
+.tinta .entrada { color: var(--water); }
+.garantias {
+  display: grid;
+  gap: 48px clamp(40px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.garantias h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.garantias li {
+  padding-block: 16px;
+  border-top: 1px solid var(--water);
+}
+.garantias ul { max-width: 56ch; border-bottom: 1px solid var(--water); }
+.sello {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--water);
+  border-radius: 50%;
+}
+.sello--lleno { background: var(--water); color: var(--ink); }
+@media (min-width: 900px) {
+  .garantias { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+
+/* ── Estado de la entrega ────────────────────────────── */
+
+.ficha-tecnica { border-bottom: 1px solid var(--ink); }
+.ficha-tecnica > div {
+  display: grid;
+  gap: 2px;
+  padding-block: 14px;
+  border-top: 1px solid var(--ink);
+}
+.ficha-tecnica dt { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
+.ficha-tecnica dd { overflow-wrap: anywhere; }
+.llave { font: 400 0.75rem/1.4 var(--mono); }
+
+/* ── Cierre ──────────────────────────────────────────── */
+
+.cierre {
+  background: var(--land);
+  padding-block: clamp(40px, 6vw, 88px) 32px;
+}
+.cierre h2 { max-width: 14ch; font-size: clamp(2.5rem, 1.3rem + 4vw, 5rem); line-height: 0.98; letter-spacing: -0.04em; }
+.cierre .acciones { margin-top: 36px; }
+.contacto { margin-top: 28px; }
+.contacto a { font-weight: 500; }
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: clamp(56px, 8vw, 112px);
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+  font-size: 0.875rem;
+}
+.pie p:first-child { margin-right: auto; }
+.pie a { display: inline-block; padding-block: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

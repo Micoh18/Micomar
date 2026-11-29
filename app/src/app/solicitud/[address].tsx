@@ -5,19 +5,21 @@ import { useState } from "react";
 import { View } from "react-native";
 import { shortKey, useAccount } from "@/lib/account";
 import { getAccessAt, getFindingAt, sendSponsored } from "@/lib/chain";
-import { cellLabel, pointInCell } from "@/lib/geo";
+import { pointInCell } from "@/lib/geo";
 import { loadPoint } from "@/lib/mine";
 import { ixResolveAccess, type AccessRequest, type Finding } from "@/lib/program";
 import { sealPoint, type Point } from "@/lib/sealed";
 import { speciesById } from "@/lib/species";
-import { fecha, friendly, useLoad } from "@/lib/useLoad";
+import { friendly, useLoad } from "@/lib/useLoad";
 import { toHex } from "@/lib/zk";
-import { Capsule, LinkText, Notice, Screen, Spinner, T, Tag, TopBar } from "@/ui/kit";
+import { fecha, k, useT, zona } from "@/ui/i18n";
+import { Capsule, LinkText, Notice, Problem, Screen, Spinner, T, Tag, TopBar } from "@/ui/kit";
 import { ZoneLegend, ZoneWindow } from "@/ui/ZoneWindow";
 
 type Data = { req: AccessRequest; finding: Finding; point: Point | null };
 
 export default function Solicitud() {
+  const t = useT();
   const { address } = useLocalSearchParams<{ address: string }>();
   const { account } = useAccount();
   const [busy, setBusy] = useState<"yes" | "no" | null>(null);
@@ -31,8 +33,8 @@ export default function Solicitud() {
     return { req, finding, point: await loadPoint(toHex(finding.commitment)) };
   }, [address]);
 
-  if (loading && !data) return <Screen><TopBar back title="Solicitud" /><Spinner /></Screen>;
-  if (error || !data) return <Screen><TopBar back title="Solicitud" /><Notice title="No se pudo leer la solicitud" body={error ?? undefined} action="Volver a intentar" onAction={reload} /></Screen>;
+  if (loading && !data) return <Screen><TopBar back title={t("Solicitud")} /><Spinner /></Screen>;
+  if (error || !data) return <Screen><TopBar back title={t("Solicitud")} /><Notice title={t("No se pudo leer la solicitud")} body={error ? t(error) : undefined} action={t("Volver a intentar")} onAction={reload} /></Screen>;
 
   const { req, finding: f, point } = data;
   const sp = speciesById(f.speciesId);
@@ -45,7 +47,7 @@ export default function Solicitud() {
     try {
       let sealed: { ephPubkey: Uint8Array; nonce: Uint8Array; ciphertext: Uint8Array } = { ephPubkey: new Uint8Array(32), nonce: new Uint8Array(24), ciphertext: new Uint8Array(0) };
       if (approve) {
-        if (!point) throw new Error("El punto de este hallazgo no está en este dispositivo, así que desde aquí no se puede compartir.");
+        if (!point) throw new Error(k("El punto de este hallazgo no está en este dispositivo, así que desde aquí no se puede compartir."));
         sealed = sealPoint(point, req.encPubkey);
       }
       await sendSponsored([ixResolveAccess({ finding: f.address, researcher: req.researcher, finder: account.publicKey, approve, ...sealed })], account, 100_000);
@@ -64,28 +66,29 @@ export default function Solicitud() {
       footer={
         mine && !decided ? (
           <>
-            <Capsule kind="private" label="Compartir solo con esta cuenta" icon="lock-open" onPress={() => decide(true)} busy={busy === "yes"} disabled={busy != null || !point} />
-            <Capsule kind="outline" label="Rechazar" icon="close" onPress={() => decide(false)} busy={busy === "no"} disabled={busy != null} />
+            <Capsule kind="private" label={t("Compartir solo con esta cuenta")} icon="lock-open" onPress={() => decide(true)} busy={busy === "yes"} disabled={busy != null || !point} />
+            <Capsule kind="outline" label={t("Rechazar")} icon="close" onPress={() => decide(false)} busy={busy === "no"} disabled={busy != null} />
           </>
         ) : (
-          <Capsule kind="outline" label="Volver a mis hallazgos" onPress={() => router.replace("/hallazgos")} />
+          <Capsule kind="outline" label={t("Volver a mis hallazgos")} onPress={() => router.replace("/hallazgos")} />
         )
       }
     >
-      <TopBar back title={`${sp.name} · N.º ${f.id}`} />
+      <TopBar back title={t("{especie} · N.º {id}", { especie: t(sp.name), id: f.id })} />
       <View style={{ paddingHorizontal: 24 }}>
-        <T v="display">{!decided ? "Piden el punto exacto" : req.status === "approved" ? "Punto compartido" : "Solicitud rechazada"}</T>
+        <T v="display">{!decided ? t("Piden el punto exacto") : req.status === "approved" ? t("Punto compartido") : t("Solicitud rechazada")}</T>
         <View style={{ flexDirection: "row", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
-          <Tag kind={!decided ? "sun" : req.status === "approved" ? "ink" : "outline"} label={!decided ? "Por decidir" : req.status === "approved" ? "Compartido" : "Rechazada"} />
-          <Tag label={`Cuenta ${shortKey(req.researcher)}`} />
+          <Tag kind={!decided ? "sun" : req.status === "approved" ? "ink" : "outline"} label={!decided ? t("Por decidir") : req.status === "approved" ? t("Compartido") : t("Rechazada")} />
+          <Tag label={t("Cuenta {cuenta}", { cuenta: shortKey(req.researcher) })} />
         </View>
         <T v="title" style={{ marginTop: 20 }}>
-          Motivo
+          {t("Motivo")}
         </T>
         <T style={{ marginTop: 4 }}>{req.reason}</T>
         <T v="bodyS" soft style={{ marginTop: 4 }}>
-          Pedido el {fecha(req.requestedAt)}
-          {decided ? ` · respondido el ${fecha(req.resolvedAt)}` : ""}
+          {decided
+            ? t("Pedido el {fecha} · respondido el {respondido}", { fecha: fecha(req.requestedAt), respondido: fecha(req.resolvedAt) })
+            : t("Pedido el {fecha}", { fecha: fecha(req.requestedAt) })}
         </T>
       </View>
       {mine ? (
@@ -98,28 +101,24 @@ export default function Solicitud() {
             <T style={{ marginTop: 16 }}>
               {!decided
                 ? point
-                  ? `Zona ${cellLabel(f.cellLatMin, f.cellLonMin)}. Si compartes, el punto se cifra en tu teléfono con la clave de esa cuenta: solo ella puede abrirlo. Micomar no lo ve.`
-                  : "El punto de este hallazgo no está en este dispositivo. Para compartirlo, abre Micomar en el teléfono donde lo registraste. Desde aquí solo puedes rechazar."
+                  ? t("Zona {zona}. Si compartes, el punto se cifra en tu teléfono con la clave de esa cuenta: solo ella puede abrirlo. Micomar no lo ve.", { zona: zona(f.cellLatMin, f.cellLonMin) })
+                  : t("El punto de este hallazgo no está en este dispositivo. Para compartirlo, abre Micomar en el teléfono donde lo registraste. Desde aquí solo puedes rechazar.")
                 : req.status === "approved"
-                  ? "El punto viajó cifrado y solo esa cuenta puede abrirlo. Quedó anotado en el registro público que lo recibió; no puedes deshacerlo, y esa persona podría mostrárselo a otros."
-                  : "No se compartió nada. La decisión quedó anotada en el registro público."}
+                  ? t("El punto viajó cifrado y solo esa cuenta puede abrirlo. Quedó anotado en el registro público que lo recibió; no puedes deshacerlo, y esa persona podría mostrárselo a otros.")
+                  : t("No se compartió nada. La decisión quedó anotada en el registro público.")}
             </T>
             {!decided && point ? (
               <T v="bodyS" soft style={{ marginTop: 8 }}>
-                Compartir no se puede deshacer: quien recibe el punto lo conoce para siempre.
+                {t("Compartir no se puede deshacer: quien recibe el punto lo conoce para siempre.")}
               </T>
             ) : null}
-            {problem ? (
-              <T v="bodyS" style={{ marginTop: 12 }} accessibilityLiveRegion="polite">
-                {problem}
-              </T>
-            ) : null}
-            <LinkText label="Ver el registro público de este hallazgo" onPress={() => router.push(`/registro/${f.id}`)} />
+            {problem ? <Problem text={t(problem)} /> : null}
+            <LinkText label={t("Ver el registro público de este hallazgo")} onPress={() => router.push(`/registro/${f.id}`)} style={{ marginTop: 8 }} />
           </View>
         </>
       ) : (
         <View style={{ paddingHorizontal: 24 }}>
-          <Notice title="Esta solicitud es sobre un hallazgo de otra cuenta" body="Solo quien encontró el hongo puede responderla." />
+          <Notice title={t("Esta solicitud es sobre un hallazgo de otra cuenta")} body={t("Solo quien encontró el hongo puede responderla.")} />
         </View>
       )}
     </Screen>

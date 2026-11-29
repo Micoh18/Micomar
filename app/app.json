@@ -22,7 +22,13 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "xyz.micomar.app"
+      "package": "xyz.micomar.app",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -47,6 +53,13 @@
         }
       ]
     ],
-    "scheme": "micomar"
+    "scheme": "micomar",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f9e2030e-a770-4081-b11f-7039ac69756e"
+      }
+    },
+    "owner": "micomar"
   }
 }

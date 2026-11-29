@@ -5,15 +5,16 @@ import { useState } from "react";
 import { useAccount } from "@/lib/account";
 import { getAccessAt, getFinding, sendSponsored } from "@/lib/chain";
 import { SPONSOR } from "@/lib/config";
-import { cellLabel } from "@/lib/geo";
 import { saveEncKey } from "@/lib/mine";
 import { MAX_URI_LEN, accessPda, ixRequestAccess } from "@/lib/program";
 import { newEncKeypair } from "@/lib/sealed";
 import { speciesById } from "@/lib/species";
 import { friendly, useLoad } from "@/lib/useLoad";
-import { Capsule, Field, Notice, Screen, Spinner, T, TopBar } from "@/ui/kit";
+import { useT, zona } from "@/ui/i18n";
+import { Capsule, Field, Notice, Problem, Screen, Spinner, T, TopBar } from "@/ui/kit";
 
 export default function Pedir() {
+  const t = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { account } = useAccount();
   const { data: f, loading, error } = useLoad(() => getFinding(BigInt(id)), [id]);
@@ -44,35 +45,35 @@ export default function Pedir() {
     }
   };
 
-  if (loading && !f) return <Screen><TopBar back title="Pedir el punto exacto" /><Spinner /></Screen>;
-  if (error || !f) return <Screen><TopBar back title="Pedir el punto exacto" /><Notice title="No se pudo leer el hallazgo" body={error ?? undefined} /></Screen>;
+  if (loading && !f) return <Screen><TopBar back title={t("Pedir el punto exacto")} /><Spinner /></Screen>;
+  if (error || !f) return <Screen><TopBar back title={t("Pedir el punto exacto")} /><Notice title={t("No se pudo leer el hallazgo")} body={error ? t(error) : undefined} /></Screen>;
   const sp = speciesById(f.speciesId);
 
   return (
-    <Screen footer={<Capsule label="Enviar la solicitud" onPress={send} busy={busy} disabled={!why.trim() || left < 0} />}>
-      <TopBar back title="Pedir el punto exacto" />
+    <Screen footer={<Capsule label={t("Enviar la solicitud")} onPress={send} busy={busy} disabled={!why.trim() || left < 0} />}>
+      <TopBar back title={t("Pedir el punto exacto")} />
       <T v="display">
-        {sp.name} · N.º {f.id.toString()}
+        {t("{especie} · N.º {id}", { especie: t(sp.name), id: f.id.toString() })}
       </T>
       <T soft style={{ marginTop: 8 }}>
-        Zona {cellLabel(f.cellLatMin, f.cellLonMin)}. Quien lo encontró lee tu motivo y decide. Si acepta, el punto llega cifrado solo para este dispositivo.
+        {t("Zona {zona}. Quien lo encontró lee tu motivo y decide. Si acepta, el punto llega cifrado solo para este dispositivo.", { zona: zona(f.cellLatMin, f.cellLonMin) })}
       </T>
-      <Field label="Institución o proyecto (opcional)" value={who} onChangeText={setWho} maxLength={40} />
+      <Field label={t("Institución o proyecto (opcional)")} value={who} onChangeText={setWho} maxLength={40} />
       <Field
-        label="Para qué necesitas el punto"
+        label={t("Para qué necesitas el punto")}
         value={why}
         onChangeText={setWhy}
         multiline
-        helper={left >= 0 ? `Quedan ${left} caracteres. Sé concreto: es lo que verá quien decide.` : `Sobran ${-left} caracteres. El motivo se guarda en el registro público y tiene un largo máximo.`}
+        helper={
+          left >= 0
+            ? t("Quedan {n} caracteres. Sé concreto: es lo que verá quien decide.", { n: left })
+            : t("Sobran {n} caracteres. El motivo se guarda en el registro público y tiene un largo máximo.", { n: -left })
+        }
       />
       <T v="bodyS" soft style={{ marginTop: 16 }}>
-        Tu solicitud, el motivo y la respuesta quedan en el registro público del hallazgo, con tu cuenta. No se pueden borrar.
+        {t("Tu solicitud, el motivo y la respuesta quedan en el registro público del hallazgo, con tu cuenta. No se pueden borrar.")}
       </T>
-      {problem ? (
-        <T v="bodyS" style={{ marginTop: 12 }} accessibilityLiveRegion="polite">
-          {problem}
-        </T>
-      ) : null}
+      {problem ? <Problem text={t(problem)} /> : null}
     </Screen>
   );
 }

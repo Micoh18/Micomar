@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
+import { useT } from "@/ui/i18n";
 import { T } from "./kit";
 import { C } from "./theme";
 
@@ -34,7 +35,7 @@ export function coastPath(w: number, h: number, seed: number) {
 
 export function ZoneWindow({
   seed,
-  label = "Zona publicada",
+  label,
   point,
   height = 248,
   square = 160,
@@ -46,11 +47,13 @@ export function ZoneWindow({
   height?: number;
   square?: number;
 }) {
+  const t = useT();
   const [w, setW] = useState(0);
   const x0 = (w - square) / 2;
   const y0 = (height - square) / 2;
+  const text = label ?? t("Zona publicada");
   return (
-    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height, width: "100%" }} accessible accessibilityLabel={point ? `${label}. Tu punto exacto se muestra solo aquí.` : `${label}: un cuadrado de unos 11 kilómetros. El punto exacto no se muestra.`}>
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height, width: "100%" }} accessible accessibilityLabel={point ? t("{etiqueta}. Tu punto exacto se muestra solo aquí.", { etiqueta: text }) : t("{etiqueta}: un cuadrado de unos 11 kilómetros. El punto exacto no se muestra.", { etiqueta: text })}>
       {w > 0 ? (
         <>
           <Svg width={w} height={height}>
@@ -68,7 +71,7 @@ export function ZoneWindow({
             ) : null}
           </Svg>
           <View style={{ position: "absolute", left: x0 + square - 28, top: y0 - 14, backgroundColor: C.sun, borderWidth: 1.5, borderColor: C.ink, borderRadius: 14, height: 28, paddingHorizontal: 12, justifyContent: "center" }}>
-            <T v="labelS">{label}</T>
+            <T v="labelS">{text}</T>
           </View>
         </>
       ) : null}
@@ -77,18 +80,20 @@ export function ZoneWindow({
 }
 
 /** Leyenda que empareja las formas, para que la diferencia no dependa del color. */
-export function ZoneLegend({ withPoint, pointLabel = "Tu punto, solo aquí" }: { withPoint?: boolean; pointLabel?: string }) {
+export function ZoneLegend({ withPoint, pointLabel }: { withPoint?: boolean; pointLabel?: string }) {
+  const t = useT();
+  const pointText = pointLabel ?? t("Tu punto, solo aquí");
   return (
     <View style={{ flexDirection: "row", gap: 20, flexWrap: "wrap", marginTop: 12 }}>
       {withPoint ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: C.coral, borderWidth: 2, borderColor: C.ink }} />
-          <T v="bodyS">{pointLabel}</T>
+          <T v="bodyS">{pointText}</T>
         </View>
       ) : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <View style={{ width: 16, height: 16, backgroundColor: C.water, borderWidth: 2, borderColor: C.ink }} />
-        <T v="bodyS">Zona pública, unos 11 km</T>
+        <T v="bodyS">{t("Zona pública, unos 11 km")}</T>
       </View>
     </View>
   );
