@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Micomar",
+    "slug": "micomar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F1E4"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#8ED462",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "xyz.micomar.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      "expo-asset",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Micomar usa tu ubicación solo en el teléfono para calcular la zona del hallazgo. El punto exacto no se envía."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Micomar usa la cámara para fotografiar el hongo que registras."
+        }
+      ]
+    ],
+    "scheme": "micomar"
+  }
+}

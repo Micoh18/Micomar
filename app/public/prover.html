@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Micomar · generador de pruebas</title>
+    <!-- Página estática que usa la app de Android dentro de un WebView oculto.
+         Recibe el punto por postMessage, genera la prueba Groth16 aquí mismo y la
+         devuelve. No hace ninguna petición con esos datos. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self'" />
+    <script src="/zk/snarkjs.min.js"></script>
+  </head>
+  <body>
+    <script>
+      const reply = (msg) => window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(msg));
+      async function onMessage(event) {
+        let msg;
+        try {
+          msg = JSON.parse(event.data);
+        } catch {
+          return;
+        }
+        if (!msg || !msg.id || !msg.input) return;
+        try {
+          const { proof, publicSignals } = await snarkjs.groth16.fullProve(msg.input, "/zk/in_cell.wasm", "/zk/in_cell_final.zkey");
+          reply({ id: msg.id, proof, publicSignals });
+        } catch (e) {
+          reply({ id: msg.id, error: "No se pudo generar la prueba" });
+        }
+      }
+      window.addEventListener("message", onMessage);
+      document.addEventListener("message", onMessage);
+      reply({ ready: true });
+    </script>
+  </body>
+</html>

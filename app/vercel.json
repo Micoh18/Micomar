@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "npx expo export -p web",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/((?!api/|zk/|_expo/|assets/|prover\\.html|favicon\\.ico).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/zk/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}
