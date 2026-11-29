@@ -63,7 +63,10 @@ export async function publish(item: LocalFinding, signer: Signer, onStep: (s: St
         break;
       } catch (e) {
         // Otro registro tomó el mismo número al mismo tiempo: se reintenta con el siguiente.
-        if (attempt >= 2 || looksOffline(e)) throw e;
+        // Cualquier otro error no se reintenta: con una wallet, cada intento pide otra firma.
+        const m = String((e as Error)?.message ?? e).toLowerCase();
+        const race = m.includes("seeds constraint") || m.includes("already in use");
+        if (attempt >= 2 || !race) throw e;
       }
     }
     const done: LocalFinding = { ...item, state: "sent", signature, photo: undefined, error: undefined };

@@ -54,7 +54,7 @@ No puede evitar: un GPS falsificado (la prueba demuestra que el punto entregado 
 | `app/` | App Expo / React Native (Android y web) |
 | `app/api/` | Funciones del servidor: `sponsor` (paga comisiones) y `demo-validar` |
 | `tools/` | Generación de claves, administración en devnet, generador de la clave de verificación |
-| `docs/` | Inventario de vistas y contexto de la hackathon |
+| `docs/` | Inventario de vistas y sistema de diseño |
 
 Versiones: Anchor 1.0.2, Solana CLI 3.1.10, `groth16-solana` 0.3.1, Circom 2.2.3, snarkjs 0.7.6, Expo SDK 55.
 

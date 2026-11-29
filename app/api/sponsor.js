@@ -14,15 +14,24 @@ const ALLOWED = {
   "62274304d2a94781": { payer: -1, accounts: 3 }, // resolve_access
 };
 const MAX_UNITS = 400_000;
+// Algunas wallets (Phantom) agregan una comisión de prioridad al firmar. Se acepta con tope:
+// la paga la app, así que el total no puede pasar de 0,0002 SOL por transacción.
+const MAX_PRIORITY_LAMPORTS = 200_000n;
 
 function check(tx, sponsor) {
   if (!tx.feePayer || !tx.feePayer.equals(sponsor)) return "La transacción no usa la cuenta pagadora de Micomar";
-  if (tx.instructions.length < 1 || tx.instructions.length > 3) return "Cantidad de instrucciones no permitida";
+  if (tx.instructions.length < 1 || tx.instructions.length > 4) return "Cantidad de instrucciones no permitida";
   let own = 0;
+  let units = 200_000n; // valor por omisión de la red para una instrucción
+  let price = 0n; // microlamports por unidad de cómputo
   for (const ix of tx.instructions) {
     if (ix.programId.equals(ComputeBudgetProgram.programId)) {
-      // Solo SetComputeUnitLimit (2): nada de precio por unidad, que gastaría fondos de la app.
-      if (ix.data[0] !== 2 || ix.data.length !== 5 || ix.data.readUInt32LE(1) > MAX_UNITS) return "Presupuesto de cómputo no permitido";
+      if (ix.data[0] === 2 && ix.data.length === 5) {
+        units = BigInt(ix.data.readUInt32LE(1)); // SetComputeUnitLimit
+        if (units > BigInt(MAX_UNITS)) return "Presupuesto de cómputo no permitido";
+      } else if (ix.data[0] === 3 && ix.data.length === 9) {
+        price = ix.data.readBigUInt64LE(1); // SetComputeUnitPrice
+      } else return "Presupuesto de cómputo no permitido";
       continue;
     }
     if (!ix.programId.equals(PROGRAM_ID)) return "Solo se pagan instrucciones del programa Micomar";
@@ -34,6 +43,7 @@ function check(tx, sponsor) {
     own++;
   }
   if (own !== 1) return "Debe haber exactamente una instrucción de Micomar";
+  if ((price * units) / 1_000_000n > MAX_PRIORITY_LAMPORTS) return "Comisión de prioridad demasiado alta";
   return null;
 }
 

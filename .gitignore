@@ -67,3 +67,10 @@ tools/bin/
 
 # skills de terceros (se instalan localmente, ver docs)
 .claude/skills/
+
+# material privado: guion y textos de la entrega, notas de la idea y contexto interno
+docs/entrega.md
+docs/hackathon-context.md
+micelio-idea.md
+micelio-arquitectura.md
+.impeccable/surfaces/
