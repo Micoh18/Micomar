@@ -1,13 +1,31 @@
 # Micomar
 
+![Micomar: un mapa de hongos que sirve para protegerlos y no para saquearlos](docs/img/banner.png)
+
 **Un mapa de hongos que sirve para protegerlos y no para saquearlos.** Registras un hallazgo, se publica solo una zona de unos 11 km con una prueba de conocimiento cero de que el hallazgo está dentro, y el punto exacto no sale de tu teléfono.
 
-Entrega para la Dev3pack Global Hackathon (Solana). Una persona.
+Entrega para la Dev3pack Global Hackathon (Solana).
 
 - **Demo en vivo:** https://app.micomar.xyz (web; funciona en el celular y en el computador)
 - **Programa en devnet:** [`HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA`](https://explorer.solana.com/address/HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA?cluster=devnet)
 - **Diseño (Figma):** https://www.figma.com/design/GOINcy8ymCgSuh077oMAN4
 - **Tracks de partners:** Solana Mobile (app Android con Mobile Wallet Adapter) y Supabase (fotos).
+
+## Cómo se ve
+
+Diseño de la app en Figma (los datos de estas pantallas son de ejemplo):
+
+| Bienvenida | Mapa por zonas | Hallazgo registrado |
+|:---:|:---:|:---:|
+| <img src="docs/img/a1-bienvenida.png" width="230" alt="Pantalla de bienvenida: registra el hongo, el lugar se queda contigo"> | <img src="docs/img/b1-mapa.png" width="230" alt="Mapa con zonas de 0,1 grados y conteo de hallazgos verificados"> | <img src="docs/img/c4-registrado.png" width="230" alt="Hallazgo registrado: qué quedó público y qué quedó en el teléfono"> |
+| Solo se publica un cuadrado de unos 11 km | Zonas con hallazgos verificados, nunca un punto | El punto coral existe solo en tu teléfono |
+
+| Validar | Solicitud de acceso | Colección |
+|:---:|:---:|:---:|
+| <img src="docs/img/e1-validar.png" width="230" alt="Pantalla de validación: un hallazgo por pantalla"> | <img src="docs/img/d4-solicitud.png" width="230" alt="Solicitud de acceso al punto exacto, con las opciones compartir o rechazar"> | <img src="docs/img/d2-coleccion.png" width="230" alt="Colección de insignias por especie"> |
+| Dos validadores confirman la especie | Quien encontró el hongo decide | Una insignia por especie, no transferible |
+
+El sistema visual es un «mapa guía de parque»: tierra verde, agua crema y tinta. El amarillo es para actuar y el coral solo para el punto privado. La zona publicada siempre es un cuadrado exacto; lo irregular es el terreno. Está descrito en [`DESIGN.md`](DESIGN.md) y el archivo completo está en [Figma](https://www.figma.com/design/GOINcy8ymCgSuh077oMAN4).
 
 ## El problema
 
@@ -115,7 +133,3 @@ Para que el jurado pueda recorrer el flujo completo sin depender de terceros, el
 - **Motivo de la solicitud** limitado a 96 bytes, guardado directamente en la cadena.
 - **Prueba en Android.** El motor de JavaScript de React Native no ejecuta WebAssembly, así que la prueba se genera en un WebView oculto que carga una página estática de la web. El punto no sale del teléfono, pero esa página se descarga: generar la prueba sin conexión queda pendiente.
 - **Catálogo de 12 especies**, fuera de la cadena.
-
-## De dónde viene
-
-La idea parte de Mycoregen, un proyecto de micología del mismo autor que ganó en Stellar Chile (DoraHacks). El código de esta entrega es nuevo y se escribió durante la hackathon.
