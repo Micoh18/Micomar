@@ -7,6 +7,7 @@
 Entrega para la Dev3pack Global Hackathon (Solana).
 
 - **Demo en vivo:** https://app.micomar.xyz (web; funciona en el celular y en el computador)
+- **App Android (APK):** [Micomar 0.1.0](https://github.com/Micoh18/Micomar/releases/tag/v0.1.0), probada en un Galaxy S22 con Phantom
 - **Programa en devnet:** [`HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA`](https://explorer.solana.com/address/HkQ5qL5azW3qJxadqtmFq7Ub5TGvffchNUA2HrG6NvsA?cluster=devnet)
 - **Diseño (Figma):** https://www.figma.com/design/GOINcy8ymCgSuh077oMAN4
 - **Tracks de partners:** Solana Mobile (app Android con Mobile Wallet Adapter) y Supabase (fotos).
